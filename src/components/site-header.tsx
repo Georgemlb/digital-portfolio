@@ -6,6 +6,7 @@ import { Moon, Sun, Terminal } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { toggleColorScheme, useResolvedTheme } from "@/lib/theme";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { BrandMark } from "@/components/brand-mark";
 
 interface SiteHeaderProps {
   onOpenCommandPalette: () => void;
@@ -50,12 +51,8 @@ export function SiteHeader({ onOpenCommandPalette }: SiteHeaderProps) {
             href="/"
             className="group inline-flex items-center gap-2.5 font-medium tracking-tight text-fg"
           >
-            <span className="relative inline-flex size-8 items-center justify-center rounded-lg border border-subtle bg-card font-mono text-xs font-semibold text-fg transition-colors group-hover:border-accent/50">
-              {profile.monogram}
-              <span
-                className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-accent-vivid ring-2 ring-canvas"
-                aria-hidden="true"
-              />
+            <span className="inline-flex size-8 items-center justify-center rounded-lg border border-subtle bg-card text-fg transition-colors group-hover:border-accent/50">
+              <BrandMark className="size-[22px] transition-transform duration-200 group-hover:scale-105" />
             </span>
             <span className="text-sm font-semibold">{profile.name}</span>
           </Link>

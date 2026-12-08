@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { profile } from "@/data/portfolio";
+import { BrandMark } from "@/components/brand-mark";
 
 const SIGNAL_HEIGHTS = ["h-2.5", "h-4", "h-3", "h-5", "h-3.5"];
 const SIGNAL_DELAYS = ["0ms", "180ms", "360ms", "120ms", "280ms"];
@@ -122,8 +123,11 @@ export function HeroProfileTile() {
           <span>{profile.availability.label}</span>
         </div>
 
-        <span className="font-mono text-[11px] text-muted">
-          {profile.monogram}
+        <span
+          className="inline-flex size-7 items-center justify-center rounded-lg border border-subtle bg-card-elevated/80 text-fg/90"
+          aria-hidden="true"
+        >
+          <BrandMark className="size-[18px]" />
         </span>
       </div>
 

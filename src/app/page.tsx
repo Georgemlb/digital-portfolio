@@ -8,6 +8,7 @@ import { ProjectTrackCard } from "@/components/project-track-card";
 import { ContactTile } from "@/components/contact-tile";
 import { BentoReveal } from "@/components/bento-reveal";
 import { ExperienceAccordion } from "@/components/experience-accordion";
+import { BrandMark } from "@/components/brand-mark";
 
 export default function HomePage() {
   return (
@@ -93,9 +94,12 @@ export default function HomePage() {
         </div>
 
         <footer className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-subtle pt-6 text-xs text-muted sm:flex-row">
-          <p>
-            © 2026 {profile.name}. Built with Next.js, Motion &amp; Tailwind CSS.
-          </p>
+          <div className="flex items-center gap-2">
+            <BrandMark className="size-4 shrink-0 text-fg/80" />
+            <p>
+              © 2026 {profile.name}. Built with Next.js, Motion &amp; Tailwind CSS.
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-3 font-mono">
             <a href="/llms.txt" className="transition-colors hover:text-accent">
               llms.txt
