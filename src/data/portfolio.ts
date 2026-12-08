@@ -16,6 +16,8 @@ export interface SocialLink {
 export interface Profile {
   name: string;
   monogram: string;
+  // Drop your Apple Memoji or avatar PNG into public/avatar.png and set avatarUrl: "/avatar.png"
+  avatarUrl?: string;
   role: string;
   headline: string;
   bio: string;
@@ -135,7 +137,7 @@ export const stackLayers: StackLayer[] = [
       "TypeScript",
       "Tailwind CSS",
       "Motion",
-      "SVG Motion",
+      "HTML / CSS",
     ],
   },
   {
@@ -299,20 +301,20 @@ export const projects: Project[] = [
   {
     slug: "flagship-bento-portfolio",
     title: "Kinetic Bento Portfolio",
-    tagline: "This warm-minimalist bento showcase & interactive motion system",
+    tagline: "This warm-minimalist bento showcase & scroll-driven motion system",
     year: "2026",
     status: "Live",
     accent: "data",
     summary:
-      "Built as a flagship demonstration of engineering craft: interactive SVG signal-flow motion graphics, native top-layer <dialog> command palette, and zero-FOUC warm light/dark theming.",
-    stack: ["Next.js", "Motion", "SVG Graphics", "Tailwind CSS v4", "TypeScript"],
+      "Built as a flagship demonstration of engineering craft: scroll-driven motion, monochrome tech logo grids, native top-layer <dialog> command palette, and zero-FOUC warm light/dark theming.",
+    stack: ["Next.js", "Motion", "Tailwind CSS v4", "TypeScript"],
     milestones: [
       { label: "Kahel System", date: "2026" },
-      { label: "SVG Motion", date: "2026" },
+      { label: "Scroll Motion", date: "2026" },
       { label: "Live · Open", date: "2026" },
     ],
     metrics: [
-      { label: "Motion Engine", value: "SVG + Spring" },
+      { label: "Motion Engine", value: "Scroll + Spring" },
       { label: "Theme FOUC", value: "0ms" },
       { label: "A11y Motion", value: "Full" },
     ],
@@ -324,15 +326,15 @@ export const projects: Project[] = [
       problem:
         "Early-career portfolios with only a few projects often feel sparse or rely on heavy external 3D assets that hurt load time and accessibility.",
       architecture: [
-        "Modular Bento Grid layout balancing live status, interactive stack layers, experience timeline, and deep project case studies.",
-        "Procedural SVG signal-flow motion graphic with zero WebGL overhead and instant interactive layer tracing.",
+        "Modular Bento Grid layout balancing a personal profile card, monochrome tech logos, expandable experience accordions, and deep project case studies.",
+        "Scroll-driven Motion reveals and spring micro-interactions with zero WebGL overhead.",
         "Native `<dialog>` command palette (`Ctrl+K`) and CSS `light-dark()` color-scheme theming following modern web standards.",
       ],
       decisions: [
         {
-          title: "Procedural SVG motion over heavy WebGL assets",
+          title: "Scroll-driven motion over heavy 3D assets",
           detail:
-            "Using spring-driven SVG paths and compositor transforms keeps the bundle ultra-lean and adapts seamlessly to warm Light & Dark mode.",
+            "Using compositor-friendly Motion transforms and monochrome SVG tech logos keeps the bundle ultra-lean and adapts seamlessly to warm Light & Dark mode.",
         },
         {
           title: "Centralized typed data layer",

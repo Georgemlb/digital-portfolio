@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowDownRight, Check, Copy, FileDown, Terminal } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { useCommandPalette } from "@/components/app-providers";
 
 export function HeroIdentityTile() {
   const { openCommandPalette } = useCommandPalette();
+  const prefersReducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -22,6 +23,7 @@ export function HeroIdentityTile() {
   };
 
   const headlineText = profile.headline.replace(/\.$/, "");
+  const words = headlineText.split(" ");
 
   return (
     <motion.section
@@ -52,11 +54,49 @@ export function HeroIdentityTile() {
           id="hero-heading"
           className="mt-6 text-3xl font-bold tracking-tight text-fg sm:text-4xl lg:text-[2.7rem] lg:leading-[1.12]"
         >
-          {headlineText}
-          <span
-            aria-hidden="true"
-            className="ml-1.5 inline-block size-2.5 align-baseline rounded-[2px] bg-accent-vivid"
-          />
+          {prefersReducedMotion ? (
+            <>
+              {headlineText}
+              <span
+                aria-hidden="true"
+                className="ml-1.5 inline-block size-2.5 align-baseline rounded-[2px] bg-accent-vivid"
+              />
+            </>
+          ) : (
+            <>
+              {words.map((word, idx) => (
+                <span
+                  key={`${word}-${idx}`}
+                  className="mr-[0.26em] inline-block overflow-hidden align-bottom"
+                >
+                  <motion.span
+                    initial={{ y: "105%", opacity: 0 }}
+                    animate={{ y: "0%", opacity: 1 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.04 + idx * 0.028,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="inline-block"
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
+              <motion.span
+                aria-hidden="true"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 420,
+                  damping: 22,
+                  delay: 0.08 + words.length * 0.028,
+                }}
+                className="inline-block size-2.5 align-baseline rounded-[2px] bg-accent-vivid"
+              />
+            </>
+          )}
         </h1>
 
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">

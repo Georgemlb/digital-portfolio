@@ -184,9 +184,9 @@ export function CommandPalette({ openSignal }: CommandPaletteProps) {
       {
         id: "nav-home",
         group: "Navigation",
-        label: "Home & Signal Flow",
+        label: "Home & Profile",
         hint: "Top",
-        keywords: "home hero signal flow architecture",
+        keywords: "home hero profile avatar status",
         icon: <Terminal className="size-4" />,
         action: { type: "route", path: "/" },
       },
