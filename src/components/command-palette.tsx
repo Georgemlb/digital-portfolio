@@ -210,7 +210,7 @@ export function CommandPalette({ openSignal }: CommandPaletteProps) {
         hint: "Clipboard",
         keywords: "copy email mail contact",
         icon: copied ? (
-          <Check className="size-4 text-accent-emerald" />
+          <Check className="size-4 text-accent" />
         ) : (
           <Copy className="size-4" />
         ),
@@ -396,7 +396,7 @@ export function CommandPalette({ openSignal }: CommandPaletteProps) {
                         onClick={() => void executeItem(item)}
                         className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
                           isActive
-                            ? "bg-card-elevated text-fg"
+                            ? "bg-accent-soft text-fg"
                             : "text-muted hover:bg-card-elevated hover:text-fg"
                         }`}
                       >

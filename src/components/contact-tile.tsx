@@ -21,10 +21,10 @@ export function ContactTile() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="bento-card flex flex-col justify-between rounded-3xl p-6"
+      className="bento-card flex h-full flex-col justify-between rounded-3xl p-6"
     >
       <div>
-        <span className="font-mono text-xs uppercase tracking-wider text-muted">
+        <span className="font-mono text-xs uppercase tracking-wider text-accent">
           Let&apos;s Connect
         </span>
         <h2
@@ -44,7 +44,7 @@ export function ContactTile() {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-fg px-4 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-accent-vivid px-4 py-2.5 text-sm font-semibold text-[#14110f] transition-opacity hover:opacity-90"
           >
             {copied ? (
               <>

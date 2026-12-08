@@ -16,7 +16,7 @@ export function StackBentoTile() {
     <section
       id="stack"
       aria-labelledby="stack-heading"
-      className="bento-card flex flex-col justify-between rounded-3xl p-6"
+      className="bento-card flex h-full flex-col justify-between rounded-3xl p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -36,28 +36,44 @@ export function StackBentoTile() {
           <button
             type="button"
             onClick={() => setFilter("all")}
-            className={`rounded-lg px-2.5 py-1 font-mono text-xs font-medium transition-colors ${
-              filter === "all"
-                ? "bg-card text-fg shadow-xs"
-                : "text-muted hover:text-fg"
+            className={`relative rounded-lg px-2.5 py-1 font-mono text-xs font-medium transition-colors ${
+              filter === "all" ? "text-[#14110f]" : "text-muted hover:text-fg"
             }`}
           >
-            All
+            {filter === "all" && (
+              <motion.span
+                layoutId="stack-filter-pill"
+                transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                className="absolute inset-0 rounded-lg bg-accent-vivid"
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">All</span>
           </button>
-          {stackLayers.map((layer) => (
-            <button
-              key={layer.id}
-              type="button"
-              onClick={() => setFilter(layer.id)}
-              className={`rounded-lg px-2.5 py-1 font-mono text-xs font-medium transition-colors ${
-                filter === layer.id
-                  ? "bg-card text-fg shadow-xs"
-                  : "text-muted hover:text-fg"
-              }`}
-            >
-              {layer.shortLabel}
-            </button>
-          ))}
+
+          {stackLayers.map((layer) => {
+            const isSelected = filter === layer.id;
+            return (
+              <button
+                key={layer.id}
+                type="button"
+                onClick={() => setFilter(layer.id)}
+                className={`relative rounded-lg px-2.5 py-1 font-mono text-xs font-medium transition-colors ${
+                  isSelected ? "text-[#14110f]" : "text-muted hover:text-fg"
+                }`}
+              >
+                {isSelected && (
+                  <motion.span
+                    layoutId="stack-filter-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-accent-vivid"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{layer.shortLabel}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -88,7 +104,7 @@ export function StackBentoTile() {
               {layer.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-lg border border-subtle bg-card px-2 py-1 font-mono text-[11px] text-fg"
+                  className="rounded-lg border border-subtle bg-card px-2 py-1 font-mono text-[11px] text-fg transition-colors hover:border-accent/50"
                 >
                   {tech}
                 </span>

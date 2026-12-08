@@ -2,37 +2,38 @@ import Link from "next/link";
 import { ArrowUpRight, Briefcase, Code2, ExternalLink } from "lucide-react";
 import { experience, profile, projects, type LayerId } from "@/data/portfolio";
 import { HeroIdentityTile } from "@/components/hero-identity-tile";
-import { Hero3DTile } from "@/components/hero-3d-tile";
+import { HeroSignalTile } from "@/components/hero-signal-tile";
 import { LiveClockTile } from "@/components/live-clock-tile";
 import { StackBentoTile } from "@/components/stack-bento-tile";
 import { TiltCard } from "@/components/tilt-card";
 import { ContactTile } from "@/components/contact-tile";
+import { BentoReveal } from "@/components/bento-reveal";
 
 const accentDotMap: Record<LayerId, string> = {
-  frontend: "bg-accent-indigo",
-  api: "bg-accent-cyan",
-  data: "bg-accent-emerald",
+  frontend: "bg-accent-vivid",
+  api: "bg-accent-amber",
+  data: "bg-accent-coral",
 };
 
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
-        {/* Row 1: Hero Identity + Interactive 3D Full-Stack Cube */}
+        {/* Row 1: Hero Identity + Interactive Signal Flow */}
         <div className="lg:col-span-7">
           <HeroIdentityTile />
         </div>
-        <div className="lg:col-span-5">
-          <Hero3DTile />
-        </div>
+        <BentoReveal delay={0.05} className="lg:col-span-5">
+          <HeroSignalTile />
+        </BentoReveal>
 
         {/* Row 2: Live Status & Clock + Interactive Stack Grid */}
-        <div className="lg:col-span-4">
+        <BentoReveal delay={0.08} className="lg:col-span-4">
           <LiveClockTile />
-        </div>
-        <div className="lg:col-span-8">
+        </BentoReveal>
+        <BentoReveal delay={0.12} className="lg:col-span-8">
           <StackBentoTile />
-        </div>
+        </BentoReveal>
 
         {/* Row 3: Featured Projects */}
         <section
@@ -58,8 +59,9 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
-            {projects.map((project) => (
-              <TiltCard key={project.slug} className="flex flex-col">
+            {projects.map((project, idx) => (
+              <BentoReveal key={project.slug} delay={0.05 * idx} className="flex">
+              <TiltCard className="flex flex-1 flex-col">
                 <div className="flex h-full flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -164,6 +166,7 @@ export default function HomePage() {
                   </div>
                 </div>
               </TiltCard>
+              </BentoReveal>
             ))}
           </div>
         </section>
@@ -193,7 +196,7 @@ export default function HomePage() {
             {experience.map((item) => (
               <li key={`${item.role}-${item.period}`} className="relative">
                 <span
-                  className="absolute -left-[25px] top-1.5 size-2.5 rounded-full border-2 border-card bg-accent-indigo"
+                  className="absolute -left-[25px] top-1.5 size-2.5 rounded-full border-2 border-card bg-accent-vivid"
                   aria-hidden="true"
                 />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -232,8 +235,7 @@ export default function HomePage() {
 
       <footer className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-subtle pt-6 text-xs text-muted sm:flex-row">
         <p>
-          © 2026 {profile.name}. Built with Next.js,
-          Three.js, Motion &amp; Tailwind CSS.
+          © 2026 {profile.name}. Built with Next.js, Motion &amp; Tailwind CSS.
         </p>
         <p className="font-mono">
           Edit content in <code className="text-fg">src/data/portfolio.ts</code>

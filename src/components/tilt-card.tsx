@@ -11,9 +11,6 @@ interface TiltCardProps {
 export function TiltCard({ children, className = "" }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const [transform, setTransform] = useState(
-    "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
-  );
   const [glow, setGlow] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -22,22 +19,13 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
     if (!el) return;
 
     const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
+    const px = ((e.clientX - rect.left) / rect.width) * 100;
+    const py = ((e.clientY - rect.top) / rect.height) * 100;
 
-    const rotateY = (px - 0.5) * 7;
-    const rotateX = (0.5 - py) * 7;
-
-    setTransform(
-      `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`
-    );
-    setGlow({ x: px * 100, y: py * 100, opacity: 1 });
+    setGlow({ x: px, y: py, opacity: 1 });
   };
 
   const handlePointerLeave = () => {
-    setTransform(
-      "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
-    );
     setGlow((prev) => ({ ...prev, opacity: 0 }));
   };
 
@@ -46,11 +34,9 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      style={{
-        transform: prefersReducedMotion ? undefined : transform,
-        transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
-      className={`bento-card relative overflow-hidden rounded-3xl ${className}`}
+      className={`bento-card relative overflow-hidden rounded-3xl transition-all duration-200 ${
+        prefersReducedMotion ? "" : "hover:-translate-y-0.5"
+      } hover:border-accent/40 ${className}`}
     >
       {!prefersReducedMotion && (
         <div
@@ -58,7 +44,7 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: glow.opacity,
-            background: `radial-gradient(360px circle at ${glow.x}% ${glow.y}%, color-mix(in srgb, var(--accent-indigo) 12%, transparent), transparent 65%)`,
+            background: `radial-gradient(340px circle at ${glow.x}% ${glow.y}%, color-mix(in srgb, var(--accent-vivid) 13%, transparent), transparent 65%)`,
           }}
         />
       )}

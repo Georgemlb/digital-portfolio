@@ -27,12 +27,12 @@ export function HeroIdentityTile() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       aria-labelledby="hero-heading"
-      className="bento-card flex flex-col justify-between rounded-3xl p-6 sm:p-8"
+      className="bento-card flex h-full flex-col justify-between rounded-3xl p-6 sm:p-8"
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-subtle bg-card-elevated px-3 py-1 font-mono text-xs text-muted">
-            <span className="size-1.5 rounded-full bg-accent-indigo" aria-hidden="true" />
+            <span className="size-1.5 rounded-full bg-accent-vivid" aria-hidden="true" />
             {profile.role}
           </span>
 
@@ -61,7 +61,7 @@ export function HeroIdentityTile() {
       <div className="mt-8 flex flex-wrap items-center gap-3 pt-2">
         <Link
           href="#projects"
-          className="inline-flex items-center gap-2 rounded-xl bg-fg px-4 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+          className="inline-flex items-center gap-2 rounded-xl bg-accent-vivid px-4 py-2.5 text-sm font-semibold text-[#14110f] transition-opacity hover:opacity-90"
         >
           <span>View Projects</span>
           <ArrowDownRight className="size-4" aria-hidden="true" />
@@ -84,7 +84,7 @@ export function HeroIdentityTile() {
         >
           {copied ? (
             <>
-              <Check className="size-4 text-accent-emerald" aria-hidden="true" />
+              <Check className="size-4 text-accent" aria-hidden="true" />
               <span className="text-fg">Email Copied</span>
             </>
           ) : (

@@ -45,7 +45,7 @@ export default function RootLayout({
         <meta name="color-scheme" content="light dark" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-canvas text-fg selection:bg-accent-indigo/25 selection:text-fg">
+      <body className="min-h-full flex flex-col bg-canvas text-fg selection:bg-accent/25 selection:text-fg">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

@@ -145,7 +145,7 @@ async function ProjectDetailContent({
 
         <section className="bento-card rounded-3xl p-6 sm:p-8">
           <div className="flex items-center gap-2">
-            <Layers className="size-4 text-accent-cyan" aria-hidden="true" />
+            <Layers className="size-4 text-accent" aria-hidden="true" />
             <h2 className="text-lg font-semibold tracking-tight text-fg">
               System Architecture
             </h2>
@@ -157,7 +157,7 @@ async function ProjectDetailContent({
                 className="flex items-start gap-2.5 text-sm leading-relaxed text-muted"
               >
                 <CheckCircle2
-                  className="mt-0.5 size-4 shrink-0 text-accent-emerald"
+                  className="mt-0.5 size-4 shrink-0 text-accent-vivid"
                   aria-hidden="true"
                 />
                 <span>{point}</span>

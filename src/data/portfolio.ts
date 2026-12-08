@@ -121,15 +121,15 @@ export const stackLayers: StackLayer[] = [
     id: "frontend",
     label: "Frontend & UI",
     shortLabel: "Frontend",
-    summary: "Accessible, motion-rich interfaces with strict TypeScript & WebGL.",
-    accentHex: "#6366f1",
+    summary: "Accessible, motion-rich interfaces with strict TypeScript & Swiss precision.",
+    accentHex: "#f97316",
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
       "Motion",
-      "Three.js / R3F",
+      "SVG Motion",
     ],
   },
   {
@@ -137,7 +137,7 @@ export const stackLayers: StackLayer[] = [
     label: "Backend & APIs",
     shortLabel: "API",
     summary: "Type-safe endpoints, background workers, caching, and auth flows.",
-    accentHex: "#06b6d4",
+    accentHex: "#fb923c",
     technologies: [
       "Node.js",
       "PostgreSQL",
@@ -152,7 +152,7 @@ export const stackLayers: StackLayer[] = [
     label: "Data & Infra",
     shortLabel: "Data",
     summary: "Containerized services, CI/CD pipelines, and edge deployments.",
-    accentHex: "#10b981",
+    accentHex: "#d97706",
     technologies: [
       "Docker",
       "Vercel",
@@ -282,16 +282,16 @@ export const projects: Project[] = [
   },
   {
     slug: "flagship-bento-portfolio",
-    title: "3D Bento Portfolio",
-    tagline: "This interactive 3D architecture showcase & command palette",
+    title: "Kinetic Bento Portfolio",
+    tagline: "This warm-minimalist bento showcase & interactive motion system",
     year: "2026",
     status: "Live",
     accent: "data",
     summary:
-      "Built as a flagship demonstration of engineering craft: procedural React Three Fiber 3D layers, native top-layer <dialog> command palette, and zero-FOUC light/dark theming.",
-    stack: ["Next.js", "Three.js / R3F", "Motion", "Tailwind CSS v4", "TypeScript"],
+      "Built as a flagship demonstration of engineering craft: interactive SVG signal-flow motion graphics, native top-layer <dialog> command palette, and zero-FOUC warm light/dark theming.",
+    stack: ["Next.js", "Motion", "SVG Graphics", "Tailwind CSS v4", "TypeScript"],
     metrics: [
-      { label: "3D Scene", value: "Procedural" },
+      { label: "Motion Engine", value: "SVG + Spring" },
       { label: "Theme FOUC", value: "0ms" },
       { label: "A11y Motion", value: "Full" },
     ],
@@ -304,14 +304,14 @@ export const projects: Project[] = [
         "Early-career portfolios with only a few projects often feel sparse or rely on heavy external 3D assets that hurt load time and accessibility.",
       architecture: [
         "Modular Bento Grid layout balancing live status, interactive stack layers, experience timeline, and deep project case studies.",
-        "Procedural Three.js full-stack layers cube dynamically imported client-side with zero external `.glb` or HDRI downloads.",
+        "Procedural SVG signal-flow motion graphic with zero WebGL overhead and instant interactive layer tracing.",
         "Native `<dialog>` command palette (`Ctrl+K`) and CSS `light-dark()` color-scheme theming following modern web standards.",
       ],
       decisions: [
         {
-          title: "Procedural geometry over heavy 3D assets",
+          title: "Procedural SVG motion over heavy WebGL assets",
           detail:
-            "Using Three.js `RoundedBoxGeometry` and physical materials keeps the bundle lean and lets lighting/materials adapt live to Light & Dark mode.",
+            "Using spring-driven SVG paths and compositor transforms keeps the bundle ultra-lean and adapts seamlessly to warm Light & Dark mode.",
         },
         {
           title: "Centralized typed data layer",

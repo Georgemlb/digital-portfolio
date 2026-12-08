@@ -10,19 +10,24 @@
     color-scheme: light;
   }
 
-  --canvas: light-dark(#f6f7f9, #090b10);
-  --card: light-dark(#ffffff, #11151f);
-  --card-elevated: light-dark(#f1f4f8, #171c29);
-  --fg: light-dark(#0f172a, #f8fafc);
-  --muted: light-dark(#475569, #94a3b8);
-  --subtle: light-dark(rgba(15, 23, 42, 0.08), rgba(255, 255, 255, 0.09));
-  --subtle-strong: light-dark(rgba(15, 23, 42, 0.16), rgba(255, 255, 255, 0.16));
-  --accent-indigo: light-dark(#4f46e5, #818cf8);
-  --accent-cyan: light-dark(#0891b2, #22d3ee);
-  --accent-emerald: light-dark(#059669, #34d399);
-  --shadow-ambient: light-dark(rgba(15, 23, 42, 0.05), rgba(0, 0, 0, 0.45));
-  --shadow-drop: light-dark(rgba(15, 23, 42, 0.09), rgba(0, 0, 0, 0.65));
-  --card-shadow: 0 1px 2px var(--shadow-ambient), 0 12px 28px -14px var(--shadow-drop);
+  --canvas: light-dark(#f7f5f2, #0e0d0c);
+  --card: light-dark(#ffffff, #161412);
+  --card-elevated: light-dark(#f1ede7, #1f1c19);
+  --fg: light-dark(#161412, #f7f4ef);
+  --muted: light-dark(#635d56, #a39b91);
+  --subtle: light-dark(rgba(22, 20, 18, 0.08), rgba(247, 244, 239, 0.08));
+  --subtle-strong: light-dark(rgba(22, 20, 18, 0.17), rgba(247, 244, 239, 0.17));
+
+  --accent: light-dark(#ea580c, #fb923c);
+  --accent-vivid: #f97316;
+  --accent-amber: light-dark(#d97706, #fbbf24);
+  --accent-coral: light-dark(#c2410c, #fdba74);
+  --accent-soft: light-dark(rgba(234, 88, 12, 0.1), rgba(251, 146, 60, 0.14));
+  --status-live: light-dark(#16a34a, #4ade80);
+
+  --shadow-ambient: light-dark(rgba(22, 20, 18, 0.04), rgba(0, 0, 0, 0.45));
+  --shadow-drop: light-dark(rgba(22, 20, 18, 0.08), rgba(0, 0, 0, 0.65));
+  --card-shadow: 0 1px 2px var(--shadow-ambient), 0 12px 28px -16px var(--shadow-drop);
 }
 
 @theme inline {
@@ -33,9 +38,12 @@
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
   --color-subtle-strong: var(--subtle-strong);
-  --color-accent-indigo: var(--accent-indigo);
-  --color-accent-cyan: var(--accent-cyan);
-  --color-accent-emerald: var(--accent-emerald);
+  --color-accent: var(--accent);
+  --color-accent-vivid: var(--accent-vivid);
+  --color-accent-amber: var(--accent-amber);
+  --color-accent-coral: var(--accent-coral);
+  --color-accent-soft: var(--accent-soft);
+  --color-status-live: var(--status-live);
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
@@ -81,7 +89,7 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: light-dark(rgba(15, 23, 42, 0.35), rgba(2, 6, 23, 0.72));
+  background-color: light-dark(rgba(22, 20, 18, 0.35), rgba(8, 7, 6, 0.74));
   backdrop-filter: blur(6px);
 }
 
@@ -109,5 +117,23 @@ dialog[open] {
 .status-pulse {
   @media (prefers-reduced-motion: no-preference) {
     animation: status-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  }
+}
+
+/* Opt-in telemetry signal bar animation */
+@keyframes signal-eq {
+  0%,
+  100% {
+    transform: scaleY(0.38);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.signal-bar {
+  transform-origin: bottom;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: signal-eq 1.4s ease-in-out infinite;
   }
 }
