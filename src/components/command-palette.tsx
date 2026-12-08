@@ -276,15 +276,17 @@ export function CommandPalette({ openSignal }: CommandPaletteProps) {
         icon: <FileDown className="size-4" />,
         action: { type: "external", url: profile.resumeUrl },
       },
-      ...profile.socials.slice(0, 2).map((social) => ({
-        id: `action-social-${social.label.toLowerCase()}`,
-        group: "Quick Actions" as const,
-        label: `Open ${social.label}`,
-        hint: social.handle,
-        keywords: `${social.label} ${social.handle} social`,
-        icon: <ArrowUpRight className="size-4" />,
-        action: { type: "external" as const, url: social.href },
-      })),
+      ...profile.socials
+        .filter((social) => !social.href.startsWith("mailto:"))
+        .map((social) => ({
+          id: `action-social-${social.label.toLowerCase()}`,
+          group: "Quick Actions" as const,
+          label: `Open ${social.label}`,
+          hint: social.handle,
+          keywords: `${social.label} ${social.handle} social`,
+          icon: <ArrowUpRight className="size-4" />,
+          action: { type: "external" as const, url: social.href },
+        })),
     ];
 
     return [...navItems, ...projectItems, ...actionItems];

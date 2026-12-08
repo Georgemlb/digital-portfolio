@@ -82,22 +82,25 @@ export function ContactTile() {
           {copied ? `Copied ${profile.email} to clipboard.` : ""}
         </p>
 
-        <div className="grid grid-cols-3 gap-2 pt-2">
-          {profile.socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-subtle bg-card-elevated/60 px-3 py-2 text-xs font-medium text-muted transition-colors hover:border-subtle-strong hover:text-fg"
-            >
-              <span className="truncate">{social.label}</span>
-              <ArrowUpRight
-                className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          ))}
+        <div className="grid grid-cols-2 gap-2 pt-2">
+          {profile.socials.map((social) => {
+            const isMailto = social.href.startsWith("mailto:");
+            return (
+              <a
+                key={social.label}
+                href={social.href}
+                target={isMailto ? undefined : "_blank"}
+                rel={isMailto ? undefined : "noopener noreferrer"}
+                className="group flex items-center justify-between rounded-xl border border-subtle bg-card-elevated/60 px-3 py-2 text-xs font-medium text-muted transition-colors hover:border-subtle-strong hover:text-fg"
+              >
+                <span className="truncate">{social.label}</span>
+                <ArrowUpRight
+                  className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>

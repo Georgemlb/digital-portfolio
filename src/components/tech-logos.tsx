@@ -333,5 +333,157 @@ export function TechLogo({ name, className = "size-5" }: TechLogoProps) {
     );
   }
 
+  if (key.includes("vue")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <path
+          d="M3.5 5H8.5L12 11L15.5 5H20.5L12 19.5L3.5 5Z"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M7.8 5L12 12.2L16.2 5"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (key.includes("vite")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <path
+          d="M19.5 4.5L12 19.5L4.5 4.5L12 7L19.5 4.5Z"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M13.5 6.5L11 11.5H13.5L11.5 16"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (key.includes("laravel")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <path
+          d="M4.5 6.5L8.5 4.5L12.5 6.5V12.5L16.5 10.5L20 12.2V16.5L12.5 20L4.5 16V6.5Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M4.5 6.5L8.5 8.5L12.5 6.5M8.5 8.5V14.5L12.5 16.5M12.5 12.5L16.5 14.5L20 12.2"
+          stroke="currentColor"
+          strokeWidth="1.3"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (key.includes("django")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" stroke="currentColor" strokeWidth="1.6" />
+        <path
+          d="M11 7.5V15.5C11 16.3 10.3 16.8 9.2 16.8C8 16.8 7.3 16 7.3 14.5C7.3 13 8 12.2 9.2 12.2C9.9 12.2 10.5 12.5 11 13M14.5 10.5V15.5C14.5 16.8 13.8 17.6 12.6 18"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <circle cx="14.5" cy="8" r="0.9" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  if (key.includes("php")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <ellipse cx="12" cy="12" rx="9.5" ry="6" stroke="currentColor" strokeWidth="1.5" />
+        <path
+          d="M7 14V10H8.7C9.5 10 10 10.4 10 11.2C10 12 9.5 12.4 8.7 12.4H7M12 14V10M12 11.8H14V14M15.8 14V10H17.5C18.3 10 18.8 10.4 18.8 11.2C18.8 12 18.3 12.4 17.5 12.4H15.8"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (key.includes("flutter")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <path
+          d="M13.5 4L5.5 12L8 14.5L18.5 4H13.5Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M13.5 11.5L9.5 15.5L13.5 19.5H18.5L14.5 15.5L18.5 11.5H13.5Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (key.includes("yolo")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <path
+          d="M4 8V5.5C4 4.7 4.7 4 5.5 4H8M16 4H18.5C19.3 4 20 4.7 20 5.5V8M20 16V18.5C20 19.3 19.3 20 18.5 20H16M8 20H5.5C4.7 20 4 19.3 4 18.5V16"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <rect x="7.5" y="7.5" width="9" height="9" rx="1.8" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  if (key.includes("ocr")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <rect x="4" y="6" width="16" height="12" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
+        <path
+          d="M7.5 10H13.5M7.5 13.5H11.5M15.5 10V14"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  if (key.includes("roboflow")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+        <circle cx="7" cy="7" r="2.3" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="17" cy="7" r="2.3" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="12" cy="17" r="2.3" stroke="currentColor" strokeWidth="1.5" />
+        <path
+          d="M9.2 7H14.8M8.3 9L10.8 15M15.7 9L13.2 15"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
   return <Terminal className={className} aria-hidden="true" />;
 }
