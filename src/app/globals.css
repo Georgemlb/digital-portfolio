@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --canvas: light-dark(#f6f7f9, #090b10);
+  --card: light-dark(#ffffff, #11151f);
+  --card-elevated: light-dark(#f1f4f8, #171c29);
+  --fg: light-dark(#0f172a, #f8fafc);
+  --muted: light-dark(#475569, #94a3b8);
+  --subtle: light-dark(rgba(15, 23, 42, 0.08), rgba(255, 255, 255, 0.09));
+  --subtle-strong: light-dark(rgba(15, 23, 42, 0.16), rgba(255, 255, 255, 0.16));
+  --accent-indigo: light-dark(#4f46e5, #818cf8);
+  --accent-cyan: light-dark(#0891b2, #22d3ee);
+  --accent-emerald: light-dark(#059669, #34d399);
+  --shadow-ambient: light-dark(rgba(15, 23, 42, 0.05), rgba(0, 0, 0, 0.45));
+  --shadow-drop: light-dark(rgba(15, 23, 42, 0.09), rgba(0, 0, 0, 0.65));
+  --card-shadow: 0 1px 2px var(--shadow-ambient), 0 12px 28px -14px var(--shadow-drop);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-card: var(--card);
+  --color-card-elevated: var(--card-elevated);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-subtle-strong: var(--subtle-strong);
+  --color-accent-indigo: var(--accent-indigo);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-emerald: var(--accent-emerald);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.bento-card {
+  background-color: var(--card);
+  border: 1px solid var(--subtle);
+  box-shadow: var(--card-shadow);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.bento-card:hover {
+  border-color: var(--subtle-strong);
+}
+
+.bento-grid-bg {
+  background-image: radial-gradient(var(--subtle) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Native top-layer modal dialog rules (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: light-dark(rgba(15, 23, 42, 0.35), rgba(2, 6, 23, 0.72));
+  backdrop-filter: blur(6px);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Opt-in status pulse */
+@keyframes status-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.status-pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: status-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  }
 }
