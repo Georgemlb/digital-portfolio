@@ -81,6 +81,17 @@ body {
   background-size: 24px 24px;
 }
 
+/* Subtle receding perspective grid (lokkeestudios-inspired, kahel-minimalist) */
+.hero-perspective-grid {
+  background-image:
+    linear-gradient(to right, var(--subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--subtle) 1px, transparent 1px);
+  background-size: 42px 42px;
+  transform: perspective(520px) rotateX(62deg) scale(1.35);
+  transform-origin: center top;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, black 15%, transparent 78%);
+}
+
 /* Native top-layer modal dialog rules (Modern Web Guidance) */
 dialog:modal {
   overscroll-behavior: contain;

@@ -65,6 +65,11 @@ export interface ProjectCaseStudy {
   outcome: string;
 }
 
+export interface ProjectMilestone {
+  label: string;
+  date: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -74,6 +79,7 @@ export interface Project {
   accent: LayerId;
   summary: string;
   stack: string[];
+  milestones: ProjectMilestone[];
   metrics: ProjectMetric[];
   links: {
     live?: string;
@@ -205,6 +211,11 @@ export const projects: Project[] = [
     summary:
       "A keyboard-first issue tracker with optimistic updates, live presence cursors, and a custom command palette for fast engineering triage.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "WebSockets"],
+    milestones: [
+      { label: "Architecture", date: "Jan 2026" },
+      { label: "Realtime Engine", date: "Feb 2026" },
+      { label: "Live · v1.2", date: "2026" },
+    ],
     metrics: [
       { label: "Optimistic UI", value: "<12ms" },
       { label: "Keyboard Actions", value: "25+" },
@@ -248,6 +259,11 @@ export const projects: Project[] = [
     summary:
       "High-throughput webhook and event ingestion pipeline with Redis buffering, batch PostgreSQL writes, and an interactive latency explorer.",
     stack: ["Node.js", "PostgreSQL", "Redis", "Docker", "Tailwind CSS"],
+    milestones: [
+      { label: "Redis Buffer", date: "Sep 2025" },
+      { label: "Batch Writer", date: "Nov 2025" },
+      { label: "Load Verified", date: "2025" },
+    ],
     metrics: [
       { label: "Throughput", value: "4.5k/s" },
       { label: "p95 Query", value: "38ms" },
@@ -290,6 +306,11 @@ export const projects: Project[] = [
     summary:
       "Built as a flagship demonstration of engineering craft: interactive SVG signal-flow motion graphics, native top-layer <dialog> command palette, and zero-FOUC warm light/dark theming.",
     stack: ["Next.js", "Motion", "SVG Graphics", "Tailwind CSS v4", "TypeScript"],
+    milestones: [
+      { label: "Kahel System", date: "2026" },
+      { label: "SVG Motion", date: "2026" },
+      { label: "Live · Open", date: "2026" },
+    ],
     metrics: [
       { label: "Motion Engine", value: "SVG + Spring" },
       { label: "Theme FOUC", value: "0ms" },

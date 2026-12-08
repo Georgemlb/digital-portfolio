@@ -10,6 +10,7 @@ interface NodeSpec {
   index: string;
   title: string;
   subtitle: string;
+  telemetry: string;
   y: number;
 }
 
@@ -19,6 +20,7 @@ const NODES: NodeSpec[] = [
     index: "01",
     title: "FRONTEND",
     subtitle: "Next.js · UI · Motion",
+    telemetry: "<12ms UI",
     y: 18,
   },
   {
@@ -26,6 +28,7 @@ const NODES: NodeSpec[] = [
     index: "02",
     title: "API LAYER",
     subtitle: "Node · Auth · GraphQL",
+    telemetry: "p95 38ms",
     y: 86,
   },
   {
@@ -33,6 +36,7 @@ const NODES: NodeSpec[] = [
     index: "03",
     title: "DATA & INFRA",
     subtitle: "Postgres · Redis · Edge",
+    telemetry: "Edge Cache",
     y: 154,
   },
 ];
@@ -109,13 +113,13 @@ export function HeroSignalTile() {
 
           {/* Left Request Rail (Frontend -> API -> Data) */}
           <path
-            d="M 88 42 L 42 42 Q 30 42 30 54 L 30 98 Q 30 110 42 110 L 88 110"
+            d="M 72 42 L 42 42 Q 30 42 30 54 L 30 98 Q 30 110 42 110 L 72 110"
             fill="none"
             stroke="var(--subtle-strong)"
             strokeWidth="1.5"
           />
           <path
-            d="M 88 110 L 42 110 Q 30 110 30 122 L 30 166 Q 30 178 42 178 L 88 178"
+            d="M 72 110 L 42 110 Q 30 110 30 122 L 30 166 Q 30 178 42 178 L 72 178"
             fill="none"
             stroke="var(--subtle-strong)"
             strokeWidth="1.5"
@@ -123,13 +127,13 @@ export function HeroSignalTile() {
 
           {/* Right Response Rail (Data -> API -> Frontend) */}
           <path
-            d="M 272 178 L 318 178 Q 330 178 330 166 L 330 122 Q 330 110 318 110 L 272 110"
+            d="M 288 178 L 318 178 Q 330 178 330 166 L 330 122 Q 330 110 318 110 L 288 110"
             fill="none"
             stroke="var(--subtle-strong)"
             strokeWidth="1.5"
           />
           <path
-            d="M 272 110 L 318 110 Q 330 110 330 98 L 330 54 Q 330 42 318 42 L 272 42"
+            d="M 288 110 L 318 110 Q 330 110 330 98 L 330 54 Q 330 42 318 42 L 288 42"
             fill="none"
             stroke="var(--subtle-strong)"
             strokeWidth="1.5"
@@ -139,7 +143,7 @@ export function HeroSignalTile() {
           {isAnimating && (
             <g fill="none" strokeLinecap="round">
               <motion.path
-                d="M 88 42 L 42 42 Q 30 42 30 54 L 30 166 Q 30 178 42 178 L 88 178"
+                d="M 72 42 L 42 42 Q 30 42 30 54 L 30 166 Q 30 178 42 178 L 72 178"
                 stroke="var(--accent-vivid)"
                 strokeWidth="2"
                 strokeDasharray="24 176"
@@ -152,7 +156,7 @@ export function HeroSignalTile() {
                 }}
               />
               <motion.path
-                d="M 272 178 L 318 178 Q 330 178 330 166 L 330 54 Q 330 42 318 42 L 272 42"
+                d="M 288 178 L 318 178 Q 330 178 330 166 L 330 54 Q 330 42 318 42 L 288 42"
                 stroke="var(--accent-amber)"
                 strokeWidth="2"
                 strokeDasharray="24 176"
@@ -257,9 +261,9 @@ export function HeroSignalTile() {
               >
                 {/* Node Card */}
                 <rect
-                  x="88"
+                  x="72"
                   y={node.y}
-                  width="184"
+                  width="216"
                   height="48"
                   rx="12"
                   fill={isSelected ? "var(--card-elevated)" : "var(--card)"}
@@ -267,17 +271,19 @@ export function HeroSignalTile() {
                   strokeWidth={isSelected ? "1.75" : "1"}
                 />
 
-                {/* Status LED */}
+                {/* Transit Station Dot */}
                 <circle
-                  cx="104"
+                  cx="88"
                   cy={node.y + 24}
-                  r="3.5"
-                  fill={isSelected ? "var(--accent-vivid)" : "var(--muted)"}
+                  r="4"
+                  fill={isSelected ? "var(--accent-vivid)" : "var(--card)"}
+                  stroke={isSelected ? "var(--accent-vivid)" : "var(--muted)"}
+                  strokeWidth="1.75"
                 />
 
                 {/* Layer Index */}
                 <text
-                  x="116"
+                  x="100"
                   y={node.y + 20}
                   fill="var(--accent)"
                   fontSize="9"
@@ -290,13 +296,35 @@ export function HeroSignalTile() {
 
                 {/* Layer Subtitle */}
                 <text
-                  x="116"
+                  x="100"
                   y={node.y + 35}
                   fill="var(--muted)"
                   fontSize="10"
                   fontFamily="var(--font-sans)"
                 >
                   {node.subtitle}
+                </text>
+
+                {/* Telemetry Callout Pill */}
+                <rect
+                  x="220"
+                  y={node.y + 15}
+                  width="58"
+                  height="18"
+                  rx="6"
+                  fill="var(--card-elevated)"
+                  stroke="var(--subtle)"
+                  strokeWidth="1"
+                />
+                <text
+                  x="249"
+                  y={node.y + 27}
+                  textAnchor="middle"
+                  fill={isSelected ? "var(--accent)" : "var(--muted)"}
+                  fontSize="8.5"
+                  fontFamily="var(--font-mono)"
+                >
+                  {node.telemetry}
                 </text>
               </motion.g>
             );

@@ -78,24 +78,34 @@ export function StackBentoTile() {
       </div>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
-        {visibleLayers.map((layer) => (
+        {visibleLayers.map((layer, index) => (
           <motion.div
             key={layer.id}
             layout
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className={`rounded-2xl border border-subtle bg-card-elevated/60 p-4 ${
+            className={`relative overflow-hidden rounded-2xl border border-subtle bg-card-elevated/60 p-4 ${
               filter !== "all" ? "sm:col-span-3" : ""
             }`}
           >
-            <div className="flex items-center gap-2">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-[2px]"
+              style={{ backgroundColor: layer.accentHex }}
+            />
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold text-fg">
+                <span className="mr-1.5 font-mono text-xs text-accent">
+                  0{index + 1} /
+                </span>
+                {layer.label}
+              </h3>
               <span
                 className="size-2 rounded-full"
                 style={{ backgroundColor: layer.accentHex }}
                 aria-hidden="true"
               />
-              <h3 className="text-sm font-semibold text-fg">{layer.label}</h3>
             </div>
             <p className="mt-1 text-xs leading-relaxed text-muted">
               {layer.summary}

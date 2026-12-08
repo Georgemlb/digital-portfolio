@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowDownRight, Check, Command, Copy, FileDown } from "lucide-react";
+import { ArrowDownRight, Check, Copy, FileDown, Terminal } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { useCommandPalette } from "@/components/app-providers";
 
@@ -17,9 +17,11 @@ export function HeroIdentityTile() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.location.href = `mailto:${profile.email}`;
+      window.location.assign(`mailto:${profile.email}`);
     }
   };
+
+  const headlineText = profile.headline.replace(/\.$/, "");
 
   return (
     <motion.section
@@ -39,18 +41,22 @@ export function HeroIdentityTile() {
           <button
             type="button"
             onClick={openCommandPalette}
-            className="inline-flex items-center gap-1.5 rounded-full border border-subtle bg-card-elevated px-3 py-1 font-mono text-[11px] text-muted transition-colors hover:border-subtle-strong hover:text-fg"
+            className="inline-flex items-center gap-1.5 rounded-full border border-subtle bg-card-elevated px-3 py-1 font-mono text-[11px] text-muted transition-colors hover:border-accent/50 hover:text-fg"
           >
-            <Command className="size-3" aria-hidden="true" />
-            <span>Press Ctrl+K to navigate</span>
+            <Terminal className="size-3 text-accent" aria-hidden="true" />
+            <span>Press Ctrl+K · CLI</span>
           </button>
         </div>
 
         <h1
           id="hero-heading"
-          className="mt-6 text-3xl font-bold tracking-tight text-fg sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]"
+          className="mt-6 text-3xl font-bold tracking-tight text-fg sm:text-4xl lg:text-[2.7rem] lg:leading-[1.12]"
         >
-          {profile.headline}
+          {headlineText}
+          <span
+            aria-hidden="true"
+            className="ml-1.5 inline-block size-2.5 align-baseline rounded-[2px] bg-accent-vivid"
+          />
         </h1>
 
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
