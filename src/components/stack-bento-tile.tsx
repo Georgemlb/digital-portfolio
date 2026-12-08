@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { stackLayers, type LayerId } from "@/data/portfolio";
+import { TechLogo } from "@/components/tech-logos";
 
 export function StackBentoTile() {
+  const prefersReducedMotion = useReducedMotion();
   const [filter, setFilter] = useState<LayerId | "all">("all");
 
   const visibleLayers =
@@ -16,16 +18,19 @@ export function StackBentoTile() {
     <section
       id="stack"
       aria-labelledby="stack-heading"
-      className="bento-card flex h-full flex-col justify-between rounded-3xl p-6"
+      className="bento-card flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="stack-heading" className="text-lg font-semibold tracking-tight text-fg">
-            Core Engineering Stack
+          <span className="font-mono text-xs uppercase tracking-wider text-accent">
+            02 // Core Engineering Stack
+          </span>
+          <h2
+            id="stack-heading"
+            className="mt-1 text-xl font-semibold tracking-tight text-fg sm:text-2xl"
+          >
+            Technologies &amp; Tooling
           </h2>
-          <p className="text-xs text-muted">
-            End-to-end tooling across UI, APIs, and infrastructure.
-          </p>
         </div>
 
         <div
@@ -77,7 +82,7 @@ export function StackBentoTile() {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+      <div className="mt-5 grid gap-4 lg:grid-cols-3">
         {visibleLayers.map((layer, index) => (
           <motion.div
             key={layer.id}
@@ -85,8 +90,8 @@ export function StackBentoTile() {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className={`relative overflow-hidden rounded-2xl border border-subtle bg-card-elevated/60 p-4 ${
-              filter !== "all" ? "sm:col-span-3" : ""
+            className={`relative overflow-hidden rounded-2xl border border-subtle bg-card-elevated/55 p-4 ${
+              filter !== "all" ? "lg:col-span-3" : ""
             }`}
           >
             <div
@@ -94,6 +99,7 @@ export function StackBentoTile() {
               className="absolute inset-x-0 top-0 h-[2px]"
               style={{ backgroundColor: layer.accentHex }}
             />
+
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-fg">
                 <span className="mr-1.5 font-mono text-xs text-accent">
@@ -107,17 +113,33 @@ export function StackBentoTile() {
                 aria-hidden="true"
               />
             </div>
+
             <p className="mt-1 text-xs leading-relaxed text-muted">
               {layer.summary}
             </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
+
+            <div
+              className={`mt-3.5 grid gap-2 ${
+                filter !== "all"
+                  ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+                  : "grid-cols-2"
+              }`}
+            >
               {layer.technologies.map((tech) => (
-                <span
+                <motion.div
                   key={tech}
-                  className="rounded-lg border border-subtle bg-card px-2 py-1 font-mono text-[11px] text-fg transition-colors hover:border-accent/50"
+                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="group flex flex-col items-start gap-2 rounded-xl border border-subtle bg-card p-3 transition-colors hover:border-accent/50"
                 >
-                  {tech}
-                </span>
+                  <TechLogo
+                    name={tech}
+                    className="size-5 text-muted transition-colors group-hover:text-accent-vivid"
+                  />
+                  <span className="w-full truncate font-mono text-[11px] font-medium text-fg">
+                    {tech}
+                  </span>
+                </motion.div>
               ))}
             </div>
           </motion.div>
