@@ -67,15 +67,17 @@ async function ProjectDetailContent({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={project.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-subtle bg-card-elevated px-3.5 py-2 text-xs font-medium text-fg transition-colors hover:border-subtle-strong"
-            >
-              <Code2 className="size-3.5" aria-hidden="true" />
-              <span>Source Code</span>
-            </a>
+            {project.links.github && (
+              <a
+                href={project.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-subtle bg-card-elevated px-3.5 py-2 text-xs font-medium text-fg transition-colors hover:border-subtle-strong"
+              >
+                <Code2 className="size-3.5" aria-hidden="true" />
+                <span>Source Code</span>
+              </a>
+            )}
 
             {project.links.live && (
               <a

@@ -1,7 +1,6 @@
 // ============================================================================
 // CENTRAL PORTFOLIO CONFIGURATION
-// Replace the placeholder values below with your real bio, stack, experience,
-// and projects. All pages, the 3D layers HUD, and the Ctrl+K command palette
+// All pages, the Hero Profile card, and the Ctrl+K command palette / terminal
 // read directly from this file.
 // ============================================================================
 
@@ -85,41 +84,37 @@ export interface Project {
   metrics: ProjectMetric[];
   links: {
     live?: string;
-    github: string;
+    github?: string;
   };
   caseStudy: ProjectCaseStudy;
 }
 
 export const profile: Profile = {
-  // Replace with your real details
-  name: "Alex Chen",
-  monogram: "AC",
-  role: "Full-Stack Software Engineer",
-  headline: "I build fast, resilient web products from database schema to 60fps UI.",
-  bio: "Full-stack engineer focused on TypeScript, Next.js, and pragmatic backend architecture. I care about type-safe APIs, sub-second perceived latency, and interfaces that feel crisp and intentional.",
-  location: "Singapore",
-  timezone: "Asia/Singapore",
+  name: "George Balungay",
+  monogram: "GB",
+  // Drop your Apple Memoji or avatar PNG into public/avatar.png and set avatarUrl: "/avatar.png"
+  avatarUrl: undefined,
+  role: "Full-Stack Developer & CS Graduate",
+  headline: "I build practical full-stack web apps and computer vision systems.",
+  bio: "Computer Science graduate from Ateneo de Davao University with hands-on experience shipping Laravel web portals, React & Django applications, Flutter mobile apps, and real-time YOLOv8 computer vision pipelines.",
+  location: "Davao City, Philippines",
+  timezone: "Asia/Manila",
   availability: {
     available: true,
-    label: "Open to Full-Stack Roles",
+    label: "Open to Junior Developer Roles",
   },
-  email: "hello@alexchen.dev",
+  email: "georgebalungay2@gmail.com",
   resumeUrl: "/resume.pdf",
   socials: [
     {
       label: "GitHub",
-      href: "https://github.com/your-username",
-      handle: "@your-username",
+      href: "https://github.com/Georgemlb",
+      handle: "@Georgemlb",
     },
     {
-      label: "LinkedIn",
-      href: "https://linkedin.com/in/your-username",
-      handle: "in/your-username",
-    },
-    {
-      label: "X / Twitter",
-      href: "https://x.com/your-username",
-      handle: "@your-username",
+      label: "Email",
+      href: "mailto:georgebalungay2@gmail.com",
+      handle: "georgebalungay2@gmail.com",
     },
   ],
 };
@@ -129,185 +124,128 @@ export const stackLayers: StackLayer[] = [
     id: "frontend",
     label: "Frontend & UI",
     shortLabel: "Frontend",
-    summary: "Accessible, motion-rich interfaces with strict TypeScript & Swiss precision.",
+    summary: "Responsive, component-driven interfaces with React, Vue.js, and Tailwind CSS.",
     accentHex: "#f97316",
     technologies: [
-      "Next.js",
       "React",
-      "TypeScript",
+      "Vue.js",
       "Tailwind CSS",
-      "Motion",
+      "JavaScript",
+      "Vite",
       "HTML / CSS",
     ],
   },
   {
     id: "api",
-    label: "Backend & APIs",
-    shortLabel: "API",
-    summary: "Type-safe endpoints, background workers, caching, and auth flows.",
+    label: "Backend & Mobile",
+    shortLabel: "Backend",
+    summary: "Server-side web frameworks, REST APIs, relational data, and Flutter mobile apps.",
     accentHex: "#fb923c",
     technologies: [
-      "Node.js",
-      "PostgreSQL",
-      "Drizzle / Prisma",
-      "REST & GraphQL",
-      "Redis",
-      "OAuth / JWT",
+      "Laravel",
+      "Django",
+      "Python",
+      "PHP",
+      "Flutter",
+      "SQL",
     ],
   },
   {
     id: "data",
-    label: "Data & Infra",
-    shortLabel: "Data",
-    summary: "Containerized services, CI/CD pipelines, and edge deployments.",
+    label: "AI/CV & Tools",
+    shortLabel: "AI & Tools",
+    summary: "Real-time object detection, OCR pipelines, version control, and deployment.",
     accentHex: "#d97706",
     technologies: [
-      "Docker",
-      "Vercel",
-      "AWS / Cloudflare",
-      "GitHub Actions",
+      "YOLOv8",
+      "EasyOCR",
+      "Roboflow",
+      "Git & GitHub",
       "Linux",
-      "Playwright",
+      "Vercel",
     ],
   },
 ];
 
 export const experience: ExperienceItem[] = [
   {
-    period: "2025 — Present",
-    role: "Independent Full-Stack Developer",
-    organization: "Product & Open-Source Projects",
-    location: "Remote",
+    period: "2025",
+    role: "Junior Developer (OJT)",
+    organization: "Arisen Lab",
+    location: "Davao City, Philippines",
     impact:
-      "Designing and shipping end-to-end web applications with Next.js, PostgreSQL, and real-time event pipelines.",
-    highlights: ["Type-safe monorepos", "Real-time UI", "Automated CI/CD"],
+      "Contributed to the AIM Global Citizenship Fund (GCF) portal built with Laravel in collaboration with the Ateneo Internationalization for Mindanao Office, RIISSEL, and UITO—supporting feature development, debugging, system testing, and documentation.",
+    highlights: ["Laravel", "Web Development", "System Testing"],
   },
   {
-    period: "Summer 2024",
-    role: "Software Engineering Intern",
-    organization: "Acme Cloud Systems",
-    location: "Singapore",
-    impact:
-      "Built internal telemetry dashboards and optimized PostgreSQL reporting queries, cutting p95 API latency by 42%.",
-    highlights: ["Next.js", "PostgreSQL Indexing", "REST APIs"],
-  },
-  {
-    period: "2021 — 2025",
+    period: "2026",
     role: "B.S. in Computer Science",
-    organization: "National University",
-    location: "Singapore",
+    organization: "Ateneo de Davao University",
+    location: "Davao City, Philippines",
     impact:
-      "Focused on distributed systems, software engineering, databases, and human-computer interaction.",
-    highlights: ["Systems & Databases", "Web Engineering", "Dean's List"],
+      "Completed undergraduate studies in Computer Science and built a dual-camera Real-Time Multi-Stage Vehicle Orientation Classification & License Plate Recognition thesis using YOLOv8, EasyOCR, Roboflow, structured pruning, and quantization-aware training.",
+    highlights: ["Computer Science", "YOLOv8 & EasyOCR", "Model Optimization"],
   },
 ];
 
 export const projects: Project[] = [
   {
-    slug: "pulseboard-collab",
-    title: "PulseBoard",
-    tagline: "Real-time engineering issue & sprint workspace",
+    slug: "aim-gcf-portal",
+    title: "AIM Global Citizenship Fund (GCF) Portal",
+    tagline: "Centralized student mobility funding portal for Ateneo de Davao University",
+    year: "2025",
+    status: "Live",
+    accent: "api",
+    summary:
+      "Contributed to a centralized Laravel web portal supporting Global Citizenship Fund applications, evaluation workflows, and reporting for Ateneo de Davao University students.",
+    stack: ["Laravel", "PHP", "SQL", "REST APIs", "Web Development"],
+    milestones: [
+      { label: "Arisen Lab OJT", date: "2025" },
+      { label: "Testing & QA", date: "2025" },
+      { label: "Live Portal", date: "2025" },
+    ],
+    metrics: [
+      { label: "Org", value: "Arisen Lab" },
+      { label: "Status", value: "Live Portal" },
+      { label: "Framework", value: "Laravel" },
+    ],
+    links: {
+      live: "https://gcf.arisenlab.org/",
+    },
+    caseStudy: {
+      problem:
+        "Managing student mobility funding applications, evaluations, and reporting across university offices needed a centralized, transparent web platform accessible to Ateneo de Davao University students.",
+      architecture: [
+        "Built on Laravel to unify student Global Citizenship Fund applications, evaluation workflows, and reporting.",
+        "Developed in collaboration with the Ateneo Internationalization for Mindanao Office (AIMO), Research in Information Systems and Software Engineering Laboratory (RIISSEL), and University Information Technology Office (UITO).",
+        "Supported through iterative coding, debugging, system testing, and technical documentation during OJT at Arisen Lab.",
+      ],
+      decisions: [
+        {
+          title: "Centralized web workflow over fragmented manual tracking",
+          detail:
+            "Structuring applications, evaluation, and reporting inside a single Laravel portal improved transparency and accessibility for students and reviewers.",
+        },
+        {
+          title: "Cross-office testing and documentation",
+          detail:
+            "Pairing feature development with systematic debugging, testing, and documentation helped keep the portal reliable across university stakeholders.",
+        },
+      ],
+      outcome:
+        "Shipped a live production portal at gcf.arisenlab.org supporting student mobility funding workflows for Ateneo de Davao University.",
+    },
+  },
+  {
+    slug: "digital-portfolio",
+    title: "Digital Portfolio",
+    tagline: "Warm-minimalist developer portfolio with scroll-driven motion and CLI palette",
     year: "2026",
     status: "Live",
     accent: "frontend",
     summary:
-      "A keyboard-first issue tracker with optimistic updates, live presence cursors, and a custom command palette for fast engineering triage.",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "WebSockets"],
-    milestones: [
-      { label: "Architecture", date: "Jan 2026" },
-      { label: "Realtime Engine", date: "Feb 2026" },
-      { label: "Live · v1.2", date: "2026" },
-    ],
-    metrics: [
-      { label: "Optimistic UI", value: "<12ms" },
-      { label: "Keyboard Actions", value: "25+" },
-      { label: "Lighthouse", value: "99/100" },
-    ],
-    links: {
-      live: "https://example.com/pulseboard",
-      github: "https://github.com/your-username/pulseboard",
-    },
-    caseStudy: {
-      problem:
-        "Small engineering teams often find enterprise project trackers sluggish and mouse-heavy, causing developers to skip updating ticket states during active sprints.",
-      architecture: [
-        "Next.js App Router frontend with React Server Components for initial board hydration and zero waterfall loading.",
-        "Optimistic mutation queue on the client backed by idempotent REST endpoints and PostgreSQL transactions.",
-        "Lightweight WebSocket broadcast channel syncing status changes and active viewers across connected tabs.",
-      ],
-      decisions: [
-        {
-          title: "Optimistic state with deterministic rollback",
-          detail:
-            "Every drag-and-drop or shortcut mutation updates local state immediately and reconciles against server timestamps, preventing UI flicker on slow networks.",
-        },
-        {
-          title: "Single-schema validation across client and server",
-          detail:
-            "Shared TypeScript schemas validate both form inputs and API payloads, eliminating drift between UI state and database constraints.",
-        },
-      ],
-      outcome:
-        "Delivered a responsive workspace capable of handling 1,000+ issues per board with instant filtering and full keyboard navigation.",
-    },
-  },
-  {
-    slug: "streamledger-analytics",
-    title: "StreamLedger",
-    tagline: "Event-driven telemetry ingestion & live query dashboard",
-    year: "2025",
-    status: "Case Study",
-    accent: "api",
-    summary:
-      "High-throughput webhook and event ingestion pipeline with Redis buffering, batch PostgreSQL writes, and an interactive latency explorer.",
-    stack: ["Node.js", "PostgreSQL", "Redis", "Docker", "Tailwind CSS"],
-    milestones: [
-      { label: "Redis Buffer", date: "Sep 2025" },
-      { label: "Batch Writer", date: "Nov 2025" },
-      { label: "Load Verified", date: "2025" },
-    ],
-    metrics: [
-      { label: "Throughput", value: "4.5k/s" },
-      { label: "p95 Query", value: "38ms" },
-      { label: "Batch Ratio", value: "50:1" },
-    ],
-    links: {
-      github: "https://github.com/your-username/streamledger",
-    },
-    caseStudy: {
-      problem:
-        "Direct per-request inserts into a relational database under bursty webhook traffic caused connection pool exhaustion and spiky dashboard queries.",
-      architecture: [
-        "Stateless Node.js ingestion edge validates HMAC signatures and pushes events into Redis streams.",
-        "Dedicated worker batches events into bulk PostgreSQL COPY/INSERT operations every 250ms.",
-        "Pre-aggregated rollup tables power sub-50ms p95 time-series charts in the web console.",
-      ],
-      decisions: [
-        {
-          title: "Buffered batch writes over synchronous inserts",
-          detail:
-            "Decoupling HTTP acknowledgement from disk persistence kept ingestion p99 under 15ms even during 10x traffic spikes.",
-        },
-        {
-          title: "Time-bucketed materialized summaries",
-          detail:
-            "Hourly rollups avoid full-table scans on raw event logs while preserving drill-down capability for recent windows.",
-        },
-      ],
-      outcome:
-        "Reduced database CPU utilization by 64% under synthetic load tests while keeping dashboard queries consistently fast.",
-    },
-  },
-  {
-    slug: "flagship-bento-portfolio",
-    title: "Kinetic Bento Portfolio",
-    tagline: "This warm-minimalist bento showcase & scroll-driven motion system",
-    year: "2026",
-    status: "Live",
-    accent: "data",
-    summary:
-      "Built as a flagship demonstration of engineering craft: scroll-driven motion, monochrome tech logo grids, native top-layer <dialog> command palette, and zero-FOUC warm light/dark theming.",
-    stack: ["Next.js", "Motion", "Tailwind CSS v4", "TypeScript"],
+      "Personal software engineering portfolio featuring scroll-driven animations, monochrome tech stack logos, expandable experience accordions, and a native <dialog> command & terminal palette.",
+    stack: ["Next.js", "TypeScript", "Motion", "Tailwind CSS v4"],
     milestones: [
       { label: "Kahel System", date: "2026" },
       { label: "Scroll Motion", date: "2026" },
@@ -320,30 +258,30 @@ export const projects: Project[] = [
     ],
     links: {
       live: "/",
-      github: "https://github.com/your-username/digital-portfolio",
+      github: "https://github.com/Georgemlb/digital-portfolio",
     },
     caseStudy: {
       problem:
-        "Early-career portfolios with only a few projects often feel sparse or rely on heavy external 3D assets that hurt load time and accessibility.",
+        "Needed a fast, recruiter-friendly home base that highlights real engineering work cleanly without bloated assets or distracting clutter.",
       architecture: [
-        "Modular Bento Grid layout balancing a personal profile card, monochrome tech logos, expandable experience accordions, and deep project case studies.",
-        "Scroll-driven Motion reveals and spring micro-interactions with zero WebGL overhead.",
-        "Native `<dialog>` command palette (`Ctrl+K`) and CSS `light-dark()` color-scheme theming following modern web standards.",
+        "App Router layout pairing a personal Profile & Live Status card with a full-width monochrome tech stack logo grid and editorial project track rows.",
+        "Scroll-driven Motion reveals, floating pill navigation on scroll, and reduced-motion fallbacks across every animation.",
+        "Native `<dialog>` command palette (`Ctrl+K`) with an interactive `>_ Terminal` mode plus static `/llms.txt` and `/portfolio.json` endpoints.",
       ],
       decisions: [
         {
           title: "Scroll-driven motion over heavy 3D assets",
           detail:
-            "Using compositor-friendly Motion transforms and monochrome SVG tech logos keeps the bundle ultra-lean and adapts seamlessly to warm Light & Dark mode.",
+            "Using compositor-friendly Motion transforms and monochrome SVG tech logos keeps the bundle lean and adapts seamlessly to Light & Dark mode.",
         },
         {
           title: "Centralized typed data layer",
           detail:
-            "All profile, stack, experience, and case study content lives in `src/data/portfolio.ts` for effortless updates as new projects ship.",
+            "All profile, stack, experience, and case study content lives in `src/data/portfolio.ts` for fast, clean updates via GitHub Flow PRs.",
         },
       ],
       outcome:
-        "Serves as a fast, accessible, and extensible home base that demonstrates full-stack engineering rigor on first impression.",
+        "Serves as a clean, accessible, and extensible portfolio synced with automated GitHub Actions lint and build checks.",
     },
   },
 ];

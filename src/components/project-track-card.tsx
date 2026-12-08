@@ -156,15 +156,17 @@ export function ProjectTrackCard({ project, index }: ProjectTrackCardProps) {
               </Link>
 
               <div className="flex items-center gap-2">
-                <a
-                  href={project.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} GitHub repository`}
-                  className="inline-flex size-8 items-center justify-center rounded-lg border border-subtle text-muted transition-colors hover:border-subtle-strong hover:text-fg"
-                >
-                  <Code2 className="size-4" aria-hidden="true" />
-                </a>
+                {project.links.github && (
+                  <a
+                    href={project.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} GitHub repository`}
+                    className="inline-flex size-8 items-center justify-center rounded-lg border border-subtle text-muted transition-colors hover:border-subtle-strong hover:text-fg"
+                  >
+                    <Code2 className="size-4" aria-hidden="true" />
+                  </a>
+                )}
                 {project.links.live && (
                   <a
                     href={project.links.live}
