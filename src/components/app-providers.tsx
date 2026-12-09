@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useState } from "react";
 import { MotionConfig } from "motion/react";
 import { SiteHeader } from "@/components/site-header";
 import { CommandPalette } from "@/components/command-palette";
+import { AmbientCanvas } from "@/components/ambient-canvas";
 
 interface CommandPaletteContextValue {
   openCommandPalette: () => void;
@@ -27,6 +28,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <CommandPaletteContext.Provider value={{ openCommandPalette }}>
+        <AmbientCanvas />
         <SiteHeader onOpenCommandPalette={openCommandPalette} />
         <main className="flex-1">{children}</main>
         <CommandPalette openSignal={openSignal} />

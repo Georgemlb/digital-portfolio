@@ -25,6 +25,12 @@
   --accent-soft: light-dark(rgba(234, 88, 12, 0.1), rgba(251, 146, 60, 0.14));
   --status-live: light-dark(#16a34a, #4ade80);
 
+  --contrib-0: light-dark(#ece6de, #211e1b);
+  --contrib-1: light-dark(#fed7aa, #4a2510);
+  --contrib-2: light-dark(#fdba74, #873a10);
+  --contrib-3: light-dark(#f97316, #c85212);
+  --contrib-4: light-dark(#c2410c, #fb923c);
+
   --shadow-ambient: light-dark(rgba(22, 20, 18, 0.04), rgba(0, 0, 0, 0.45));
   --shadow-drop: light-dark(rgba(22, 20, 18, 0.08), rgba(0, 0, 0, 0.65));
   --card-shadow: 0 1px 2px var(--shadow-ambient), 0 12px 28px -16px var(--shadow-drop);
@@ -79,6 +85,15 @@ body {
 .bento-grid-bg {
   background-image: radial-gradient(var(--subtle) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+.ambient-dot-canvas {
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--fg) 10%, transparent) 1px, transparent 1px),
+    radial-gradient(color-mix(in srgb, var(--accent-vivid) 8%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px;
+  background-position: 0 0, 14px 14px;
+  mask-image: radial-gradient(ellipse 92% 85% at 50% 35%, black 35%, transparent 100%);
 }
 
 /* Subtle receding perspective grid (lokkeestudios-inspired, kahel-minimalist) */

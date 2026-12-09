@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Briefcase } from "lucide-react";
 import { profile, projects } from "@/data/portfolio";
 import { HeroIdentityTile } from "@/components/hero-identity-tile";
@@ -9,6 +10,10 @@ import { ContactTile } from "@/components/contact-tile";
 import { BentoReveal } from "@/components/bento-reveal";
 import { ExperienceAccordion } from "@/components/experience-accordion";
 import { BrandMark } from "@/components/brand-mark";
+import {
+  GitHubContributions,
+  GitHubContributionsSkeleton,
+} from "@/components/github-contributions";
 import {
   ScrollTimelineSpine,
   TimelineItem,
@@ -68,6 +73,13 @@ export default function HomePage() {
           {/* Row 3: 02 // Full-Width Monochrome Tech Stack Grid */}
           <BentoReveal delay={0.05} className="pt-2 lg:col-span-12">
             <StackBentoTile />
+          </BentoReveal>
+
+          {/* Row 3.5: Live GitHub Contribution Grid */}
+          <BentoReveal delay={0.06} className="lg:col-span-12">
+            <Suspense fallback={<GitHubContributionsSkeleton />}>
+              <GitHubContributions />
+            </Suspense>
           </BentoReveal>
 
           {/* Row 4: 03 // Expandable Experience Accordions + 04 // Contact Tile */}
