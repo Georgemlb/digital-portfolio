@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
 import { Moon, Sun, Terminal } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { toggleColorScheme, useResolvedTheme } from "@/lib/theme";
@@ -13,24 +15,72 @@ interface SiteHeaderProps {
 }
 
 const navLinks = [
-  { href: "/#projects", num: "01", label: "work" },
-  { href: "/#stack", num: "02", label: "stack" },
-  { href: "/#experience", num: "03", label: "exp" },
-  { href: "/#contact", num: "04", label: "contact" },
+  { id: "projects", href: "/#projects", num: "01", label: "work" },
+  { id: "stack", href: "/#stack", num: "02", label: "stack" },
+  { id: "experience", href: "/#experience", num: "03", label: "exp" },
+  { id: "contact", href: "/#contact", num: "04", label: "contact" },
 ];
 
 export function SiteHeader({ onOpenCommandPalette }: SiteHeaderProps) {
+  const pathname = usePathname();
   const theme = useResolvedTheme();
+  const prefersReducedMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
+
+      if (pathname !== "/") return;
+      if (window.scrollY < 180) {
+        setActiveSection(null);
+      } else if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 48
+      ) {
+        setActiveSection("contact");
+      }
     };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      return;
+    }
+
+    const elements = navLinks
+      .map((link) => document.getElementById(link.id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (window.scrollY < 180) return;
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              Math.abs(a.boundingClientRect.top) -
+              Math.abs(b.boundingClientRect.top)
+          );
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: 0 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const displayedActiveSection = pathname === "/" ? activeSection : null;
 
   return (
     <>
@@ -59,19 +109,39 @@ export function SiteHeader({ onOpenCommandPalette }: SiteHeaderProps) {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-5 md:flex"
+            className="hidden items-center gap-2 md:flex"
           >
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="group inline-flex items-center gap-1 font-mono text-xs text-muted transition-colors hover:text-fg"
-              >
-                <span className="text-accent">{link.num}</span>
-                <span className="text-subtle-strong">{"//"}</span>
-                <span>{link.label}</span>
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = displayedActiveSection === link.id;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`group relative inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-xs transition-colors ${
+                    isActive ? "text-fg" : "text-muted hover:text-fg"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 30 }
+                      }
+                      className="absolute inset-0 rounded-full border border-accent/30 bg-accent-soft"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10 text-accent">{link.num}</span>
+                  <span className="relative z-10 text-subtle-strong">
+                    {"//"}
+                  </span>
+                  <span className="relative z-10">{link.label}</span>
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">

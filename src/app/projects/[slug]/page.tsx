@@ -11,6 +11,12 @@ import {
   Layers,
 } from "lucide-react";
 import { projects } from "@/data/portfolio";
+import {
+  CaseStudyHeaderReveal,
+  CaseStudyMetricsGrid,
+  CaseStudyNextReveal,
+  CaseStudySpineSection,
+} from "@/components/case-study-motion";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -57,87 +63,80 @@ async function ProjectDetailContent({
       </Link>
 
       {/* Header Bento */}
-      <header className="bento-card mt-6 rounded-3xl p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="rounded-full border border-subtle bg-card-elevated px-3 py-1 font-mono text-xs font-medium text-fg">
-              {project.status}
-            </span>
-            <span className="font-mono text-xs text-muted">{project.year}</span>
+      <CaseStudyHeaderReveal>
+        <header className="bento-card mt-6 rounded-3xl p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="rounded-full border border-subtle bg-card-elevated px-3 py-1 font-mono text-xs font-medium text-fg">
+                {project.status}
+              </span>
+              <span className="font-mono text-xs text-muted">{project.year}</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {project.links.github && (
+                <a
+                  href={project.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-subtle bg-card-elevated px-3.5 py-2 text-xs font-medium text-fg transition-colors hover:border-subtle-strong"
+                >
+                  <Code2 className="size-3.5" aria-hidden="true" />
+                  <span>Source Code</span>
+                </a>
+              )}
+
+              {project.links.live && (
+                <a
+                  href={project.links.live}
+                  target={project.links.live.startsWith("/") ? undefined : "_blank"}
+                  rel={
+                    project.links.live.startsWith("/")
+                      ? undefined
+                      : "noopener noreferrer"
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-fg px-3.5 py-2 text-xs font-medium text-canvas transition-opacity hover:opacity-90"
+                >
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                  <span>Live Demo</span>
+                </a>
+              )}
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {project.links.github && (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-subtle bg-card-elevated px-3.5 py-2 text-xs font-medium text-fg transition-colors hover:border-subtle-strong"
-              >
-                <Code2 className="size-3.5" aria-hidden="true" />
-                <span>Source Code</span>
-              </a>
-            )}
+          <h1 className="mt-5 text-3xl font-bold tracking-tight text-fg sm:text-4xl">
+            {project.title}
+          </h1>
+          <p className="mt-2 text-base font-medium text-muted sm:text-lg">
+            {project.tagline}
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+            {project.summary}
+          </p>
 
-            {project.links.live && (
-              <a
-                href={project.links.live}
-                target={project.links.live.startsWith("/") ? undefined : "_blank"}
-                rel={
-                  project.links.live.startsWith("/")
-                    ? undefined
-                    : "noopener noreferrer"
-                }
-                className="inline-flex items-center gap-1.5 rounded-xl bg-fg px-3.5 py-2 text-xs font-medium text-canvas transition-opacity hover:opacity-90"
+          <div className="mt-6 flex flex-wrap gap-2">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-lg border border-subtle bg-card-elevated px-2.5 py-1 font-mono text-xs text-fg"
               >
-                <ExternalLink className="size-3.5" aria-hidden="true" />
-                <span>Live Demo</span>
-              </a>
-            )}
+                {tech}
+              </span>
+            ))}
           </div>
-        </div>
-
-        <h1 className="mt-5 text-3xl font-bold tracking-tight text-fg sm:text-4xl">
-          {project.title}
-        </h1>
-        <p className="mt-2 text-base font-medium text-muted sm:text-lg">
-          {project.tagline}
-        </p>
-        <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-          {project.summary}
-        </p>
-
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-lg border border-subtle bg-card-elevated px-2.5 py-1 font-mono text-xs text-fg"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </header>
+        </header>
+      </CaseStudyHeaderReveal>
 
       {/* Key Metrics */}
-      <section
-        aria-label="Project metrics"
-        className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3"
-      >
-        {project.metrics.map((metric) => (
-          <div key={metric.label} className="bento-card rounded-2xl p-5">
-            <div className="font-mono text-2xl font-bold text-fg">
-              {metric.value}
-            </div>
-            <div className="mt-1 text-xs text-muted">{metric.label}</div>
-          </div>
-        ))}
-      </section>
+      <CaseStudyMetricsGrid metrics={project.metrics} />
 
       {/* Case Study Sections */}
-      <div className="mt-5 space-y-5">
-        <section className="bento-card rounded-3xl p-6 sm:p-8">
-          <h2 className="text-lg font-semibold tracking-tight text-fg">
+      <CaseStudySpineSection>
+        <section key="problem" className="bento-card rounded-3xl p-6 sm:p-8">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
+            01 // Context
+          </span>
+          <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
             Problem Statement
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
@@ -145,8 +144,11 @@ async function ProjectDetailContent({
           </p>
         </section>
 
-        <section className="bento-card rounded-3xl p-6 sm:p-8">
-          <div className="flex items-center gap-2">
+        <section key="architecture" className="bento-card rounded-3xl p-6 sm:p-8">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
+            02 // Implementation
+          </span>
+          <div className="mt-1 flex items-center gap-2">
             <Layers className="size-4 text-accent" aria-hidden="true" />
             <h2 className="text-lg font-semibold tracking-tight text-fg">
               System Architecture
@@ -168,8 +170,11 @@ async function ProjectDetailContent({
           </ul>
         </section>
 
-        <section className="bento-card rounded-3xl p-6 sm:p-8">
-          <h2 className="text-lg font-semibold tracking-tight text-fg">
+        <section key="decisions" className="bento-card rounded-3xl p-6 sm:p-8">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
+            03 // Trade-offs
+          </span>
+          <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
             Key Engineering Decisions
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -189,18 +194,21 @@ async function ProjectDetailContent({
           </div>
         </section>
 
-        <section className="bento-card rounded-3xl p-6 sm:p-8">
-          <h2 className="text-lg font-semibold tracking-tight text-fg">
+        <section key="outcome" className="bento-card rounded-3xl p-6 sm:p-8">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
+            04 // Impact
+          </span>
+          <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
             Outcome
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
             {project.caseStudy.outcome}
           </p>
         </section>
-      </div>
+      </CaseStudySpineSection>
 
       {/* Next Project */}
-      <div className="mt-8">
+      <CaseStudyNextReveal>
         <Link
           href={`/projects/${nextProject.slug}`}
           className="bento-card group flex items-center justify-between rounded-3xl p-6 transition-colors"
@@ -219,7 +227,7 @@ async function ProjectDetailContent({
             aria-hidden="true"
           />
         </Link>
-      </div>
+      </CaseStudyNextReveal>
     </article>
   );
 }

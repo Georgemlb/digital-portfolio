@@ -1,23 +1,33 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 interface BentoRevealProps {
   children: React.ReactNode;
   delay?: number;
+  yOffset?: number;
+  once?: boolean;
   className?: string;
 }
 
 export function BentoReveal({
   children,
   delay = 0,
+  yOffset = 14,
+  once = true,
   className = "",
 }: BentoRevealProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once, amount: 0.12 }}
       transition={{
         duration: 0.42,
         delay,

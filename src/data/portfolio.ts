@@ -195,7 +195,7 @@ export const projects: Project[] = [
     tagline:
       "Counter operations, multi-ledger accounting, and daily settlement platform for DDN Travel & Ticketing Services",
     year: "2026",
-    status: "Production",
+    status: "Live",
     accent: "data",
     summary:
       "Full-stack internal record management and financial tracking system built for DDN Travel & Ticketing Services (Toril, Davao City), combining a public customer storefront with authenticated counter workflows, GCash and flight portal ledgers, daily cash settlements, and automated balance verification.",
@@ -217,7 +217,9 @@ export const projects: Project[] = [
       { label: "Static Analysis", value: "PHPStan L7" },
       { label: "Delivery", value: "55 PRs" },
     ],
-    links: {},
+    links: {
+      live: "https://ddn-record-system.onrender.com/",
+    },
     caseStudy: {
       problem:
         "Travel and ticketing counters juggle airline and ferry bookings, PSA document requests, translations, remittances, split Cash/GCash payments, prepaid flight portal balances, and end-of-day drawer settlements—making manual logs prone to reconciliation errors and balance drift.",
@@ -251,7 +253,7 @@ export const projects: Project[] = [
         },
       ],
       outcome:
-        "Delivered across 55 pull requests and 203 automated Pest feature tests as a production operations and accounting system for DDN Travel & Ticketing Services. Source repository is private.",
+        "Delivered across 55 pull requests and 203 automated Pest feature tests, live at ddn-record-system.onrender.com as an operations and accounting platform for DDN Travel & Ticketing Services. Source repository is private.",
     },
   },
   {

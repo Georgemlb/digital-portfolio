@@ -1,8 +1,22 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "motion/react";
+import { useSyncExternalStore } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 
-export function ScrollProgress() {
+const emptySubscribe = () => () => {};
+
+function useNativeScrollTimelineSupport() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () =>
+      typeof CSS !== "undefined" &&
+      typeof CSS.supports === "function" &&
+      CSS.supports("animation-timeline", "scroll()"),
+    () => false
+  );
+}
+
+function JsScrollProgressFallback() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 260,
@@ -17,4 +31,24 @@ export function ScrollProgress() {
       className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-accent-vivid"
     />
   );
+}
+
+export function ScrollProgress() {
+  const prefersReducedMotion = useReducedMotion();
+  const supportsNative = useNativeScrollTimelineSupport();
+
+  if (prefersReducedMotion) {
+    return null;
+  }
+
+  if (supportsNative) {
+    return (
+      <div
+        aria-hidden="true"
+        className="scroll-progress-native fixed inset-x-0 top-0 z-50 h-[2px] bg-accent-vivid"
+      />
+    );
+  }
+
+  return <JsScrollProgressFallback />;
 }
