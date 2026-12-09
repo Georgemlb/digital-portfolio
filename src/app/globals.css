@@ -148,3 +148,41 @@ dialog[open] {
     animation: signal-eq 1.4s ease-in-out infinite;
   }
 }
+
+/* Native CSS Scroll-Driven Progress Bar (Modern Web Guidance) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes kahel-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-native {
+      transform-origin: 0 50%;
+      animation: kahel-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Subtle glowing pulse for active scroll timeline beads */
+@keyframes timeline-bead-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent-vivid) 22%, transparent);
+  }
+}
+
+.timeline-node-glow {
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: timeline-bead-glow 2.8s ease-in-out infinite;
+  }
+}

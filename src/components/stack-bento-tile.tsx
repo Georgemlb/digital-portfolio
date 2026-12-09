@@ -18,7 +18,7 @@ export function StackBentoTile() {
     <section
       id="stack"
       aria-labelledby="stack-heading"
-      className="bento-card flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7"
+      className="bento-card flex h-full scroll-mt-24 flex-col justify-between rounded-3xl p-6 sm:p-7"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -86,10 +86,15 @@ export function StackBentoTile() {
         {visibleLayers.map((layer, index) => (
           <motion.div
             key={layer.id}
-            layout
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2 }}
+            layout={!prefersReducedMotion}
+            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
+            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.35,
+              delay: index * 0.07,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className={`relative overflow-hidden rounded-2xl border border-subtle bg-card-elevated/55 p-4 ${
               filter !== "all" ? "lg:col-span-3" : ""
             }`}
@@ -125,11 +130,22 @@ export function StackBentoTile() {
                   : "grid-cols-2"
               }`}
             >
-              {layer.technologies.map((tech) => (
+              {layer.technologies.map((tech, techIdx) => (
                 <motion.div
                   key={tech}
+                  initial={
+                    prefersReducedMotion ? undefined : { opacity: 0, y: 8 }
+                  }
+                  whileInView={
+                    prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+                  }
+                  viewport={{ once: true, amount: 0.2 }}
                   whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  transition={{
+                    duration: 0.26,
+                    delay: Math.min(techIdx * 0.035, 0.25),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="group flex flex-col items-start gap-2 rounded-xl border border-subtle bg-card p-3 transition-colors hover:border-accent/50"
                 >
                   <TechLogo

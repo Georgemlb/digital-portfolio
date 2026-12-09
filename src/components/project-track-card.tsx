@@ -24,16 +24,17 @@ export function ProjectTrackCard({ project, index }: ProjectTrackCardProps) {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "start 0.78"],
+    offset: ["start end", "start 0.75"],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 1], [0.97, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.55, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [18, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.98, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.65, 1]);
 
   return (
     <motion.div
       ref={containerRef}
-      style={prefersReducedMotion ? undefined : { scale, opacity }}
+      style={prefersReducedMotion ? undefined : { y, scale, opacity }}
       className="relative"
     >
       <TiltCard className="p-6 sm:p-7">
@@ -134,15 +135,29 @@ export function ProjectTrackCard({ project, index }: ProjectTrackCardProps) {
 
           <div className="flex flex-col justify-between gap-4 lg:col-span-5">
             <div className="grid grid-cols-3 gap-2.5 rounded-2xl border border-subtle bg-card-elevated/60 p-3.5">
-              {project.metrics.map((metric) => (
-                <div key={metric.label}>
+              {project.metrics.map((metric, mIdx) => (
+                <motion.div
+                  key={metric.label}
+                  initial={
+                    prefersReducedMotion ? undefined : { opacity: 0, y: 8 }
+                  }
+                  whileInView={
+                    prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+                  }
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: 0.06 * mIdx,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
                   <div className="font-mono text-sm font-semibold text-fg">
                     {metric.value}
                   </div>
                   <div className="mt-0.5 truncate text-[11px] text-muted">
                     {metric.label}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
 
