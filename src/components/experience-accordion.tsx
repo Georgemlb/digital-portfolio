@@ -8,7 +8,11 @@ export function ExperienceAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="relative mt-5 border-l-2 border-subtle pl-6">
+    <div className="relative mt-5 pl-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-3 bottom-3 left-0 w-[2px] rounded-full bg-gradient-to-b from-accent-vivid via-accent/45 to-subtle"
+      />
       <div className="divide-y divide-subtle border-t border-subtle">
         {experience.map((item, idx) => {
           const isOpen = openIndex === idx;
@@ -17,13 +21,15 @@ export function ExperienceAccordion() {
           return (
             <div
               key={`${item.role}-${item.period}`}
-              className="relative py-4 first:pt-4 last:pb-0"
+              className={`relative rounded-r-xl py-4 pr-2 pl-2 transition-colors first:pt-4 last:pb-2 ${
+                isOpen ? "bg-card-elevated/35" : ""
+              }`}
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute top-5 -left-[31px] size-3 rounded-full border-2 transition-colors ${
+                className={`pointer-events-none absolute top-5 -left-[29px] size-3 rounded-full border-2 transition-colors ${
                   isOpen
-                    ? "border-accent-vivid bg-accent-vivid"
+                    ? "timeline-bead-active border-accent-vivid bg-accent-vivid"
                     : "border-accent bg-card"
                 }`}
               />
@@ -79,7 +85,7 @@ export function ExperienceAccordion() {
                       {item.highlights.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-md border border-subtle bg-card-elevated px-2 py-0.5 font-mono text-[11px] text-fg/85"
+                          className="rounded-md border border-subtle bg-card px-2 py-0.5 font-mono text-[11px] text-fg/85"
                         >
                           {tag}
                         </span>

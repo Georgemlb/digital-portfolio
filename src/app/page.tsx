@@ -11,6 +11,11 @@ import { BrandMark } from "@/components/brand-mark";
 export default function HomePage() {
   return (
     <div id="top" className="relative overflow-x-clip">
+      <div
+        aria-hidden="true"
+        className="hero-horizon-grid pointer-events-none absolute inset-x-0 top-0 h-[400px] opacity-70"
+      />
+
       <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Row 1: Hero Identity + Profile & Availability Card */}
@@ -44,12 +49,20 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="space-y-5 border-l-2 border-subtle pl-4 sm:pl-7">
+            <div className="relative space-y-5 pl-6 sm:pl-9">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-4 bottom-4 left-1.5 w-[2px] rounded-full bg-gradient-to-b from-accent-vivid via-accent/60 to-subtle sm:left-2.5"
+              />
               {projects.map((project, idx) => (
                 <div key={project.slug} className="relative">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-7 -left-[23px] size-3 rounded-full border-2 border-accent-vivid bg-accent-vivid sm:-left-[35px]"
+                    className="timeline-bead-active pointer-events-none absolute top-7 -left-[23px] z-10 size-3 rounded-full border-2 border-accent-vivid bg-accent-vivid sm:-left-[31px]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-[33px] -left-[11px] h-px w-3 bg-gradient-to-r from-accent/65 to-transparent sm:-left-[19px] sm:w-5"
                   />
                   <ProjectTrackCard project={project} index={idx} />
                 </div>

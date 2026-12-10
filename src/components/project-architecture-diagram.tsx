@@ -7,31 +7,52 @@ function DdnDiagram({ detailed }: { detailed: boolean }) {
   return (
     <svg
       viewBox="0 0 640 200"
-      className="w-full h-auto"
+      className="h-auto w-full"
       role="img"
       aria-label="DDN Record System architecture: Public storefront and Fortify-authenticated counter connect to Laravel 13, Inertia v3, and Vue 3 handling 7 service lines, GCash and flight deposit ledgers, and daily settlements, backed by Neon PostgreSQL and nightly pg_dump backups."
     >
-      {/* Connection lines */}
+      <defs>
+        <radialGradient id="ddn-core-glow" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stopColor="var(--accent-vivid)" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="var(--accent-vivid)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {/* Subtle Core Glow */}
+      <circle cx="310" cy="100" r="96" fill="url(#ddn-core-glow)" />
+
+      {/* Connection Base Lines */}
       <path
-        d="M 155 62 L 195 62 M 155 138 L 195 138 M 360 100 L 400 100 M 540 100 L 560 100"
+        d="M 155 62 L 195 62 L 195 138 L 155 138"
         stroke="var(--subtle-strong)"
         strokeWidth="1.75"
         fill="none"
       />
       <path
-        d="M 195 62 L 195 138"
+        d="M 195 100 L 218 100 M 396 62 L 408 62 M 396 140 L 408 140"
         stroke="var(--subtle-strong)"
         strokeWidth="1.75"
         fill="none"
       />
+
+      {/* Animated Data-Flow Overlay */}
       <path
-        d="M 195 100 L 215 100"
+        d="M 155 138 L 195 138 L 195 100 L 218 100"
         stroke="var(--accent-vivid)"
         strokeWidth="1.75"
         fill="none"
+        className="diagram-flow-line"
+      />
+      <path
+        d="M 396 100 L 408 100"
+        stroke="var(--accent-vivid)"
+        strokeWidth="1.75"
+        fill="none"
+        className="diagram-flow-line"
       />
       <polygon points="215,96 223,100 215,104" fill="var(--accent-vivid)" />
-      <polygon points="396,96 404,100 396,104" fill="var(--accent-vivid)" />
+      <polygon points="403,58 411,62 403,66" fill="var(--accent-vivid)" />
+      <polygon points="403,136 411,140 403,144" fill="var(--accent-vivid)" />
 
       {/* Node 1A: Public Storefront */}
       <rect
@@ -122,41 +143,41 @@ function DdnDiagram({ detailed }: { detailed: boolean }) {
 
       {/* Node 3: Ledgers & Storage */}
       <rect
-        x="408"
+        x="412"
         y="28"
-        width="220"
+        width="216"
         height="68"
         rx="12"
         fill="var(--card)"
         stroke="var(--subtle-strong)"
         strokeWidth="1.25"
       />
-      <text x="422" y="50" fill="var(--accent)" fontSize="10" fontFamily="var(--font-mono)">
+      <text x="426" y="50" fill="var(--accent)" fontSize="10" fontFamily="var(--font-mono)">
         MULTI-LEDGER
       </text>
-      <text x="422" y="70" fill="var(--fg)" fontSize="12" fontWeight="600">
+      <text x="426" y="70" fill="var(--fg)" fontSize="12" fontWeight="600">
         GCash · Flight · Settlements
       </text>
       {detailed && (
-        <text x="422" y="86" fill="var(--muted)" fontSize="10">
+        <text x="426" y="86" fill="var(--muted)" fontSize="10">
           203 Pest Tests · PHPStan L7
         </text>
       )}
 
       <rect
-        x="408"
+        x="412"
         y="108"
-        width="220"
+        width="216"
         height="64"
         rx="12"
         fill="var(--card)"
         stroke="var(--subtle-strong)"
         strokeWidth="1.25"
       />
-      <text x="422" y="130" fill="var(--accent)" fontSize="10" fontFamily="var(--font-mono)">
+      <text x="426" y="130" fill="var(--accent)" fontSize="10" fontFamily="var(--font-mono)">
         PERSISTENCE
       </text>
-      <text x="422" y="150" fill="var(--fg)" fontSize="12" fontWeight="600">
+      <text x="426" y="150" fill="var(--fg)" fontSize="12" fontWeight="600">
         Neon PostgreSQL + pg_dump
       </text>
     </svg>
@@ -167,16 +188,32 @@ function AimGcfDiagram({ detailed }: { detailed: boolean }) {
   return (
     <svg
       viewBox="0 0 640 200"
-      className="w-full h-auto"
+      className="h-auto w-full"
       role="img"
       aria-label="AIM GCF Portal architecture: ADDU Google OAuth authenticates university accounts into a 4-step student grant application workflow and role-scoped workspaces for Students, Staff, Evaluators, and Admins on Laravel, Inertia.js, and Vue 3."
     >
-      {/* Connection arrows */}
+      <defs>
+        <radialGradient id="aim-core-glow" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stopColor="var(--accent-vivid)" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="var(--accent-vivid)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      <circle cx="307" cy="100" r="96" fill="url(#aim-core-glow)" />
+
+      {/* Connection Base & Animated Flow */}
+      <path
+        d="M 164 100 L 204 100 M 404 100 L 444 100"
+        stroke="var(--subtle-strong)"
+        strokeWidth="1.75"
+        fill="none"
+      />
       <path
         d="M 164 100 L 204 100 M 404 100 L 444 100"
         stroke="var(--accent-vivid)"
         strokeWidth="1.75"
         fill="none"
+        className="diagram-flow-line"
       />
       <polygon points="200,96 208,100 200,104" fill="var(--accent-vivid)" />
       <polygon points="440,96 448,100 440,104" fill="var(--accent-vivid)" />
@@ -291,6 +328,11 @@ function AimGcfDiagram({ detailed }: { detailed: boolean }) {
   );
 }
 
+const RUNTIME_BADGE: Record<string, string> = {
+  "ddn-record-system": "Render SG · Neon PG",
+  "aim-gcf-portal": "ADDU OAuth · Live",
+};
+
 export function ProjectArchitectureDiagram({
   slug,
   variant = "compact",
@@ -305,16 +347,24 @@ export function ProjectArchitectureDiagram({
 
   if (!content) return null;
 
+  const badge = RUNTIME_BADGE[slug];
+
   return (
     <div
-      className={`rounded-2xl border border-subtle bg-card-elevated/50 ${
+      className={`diagram-blueprint-bg rounded-2xl border border-subtle bg-card-elevated/55 ${
         detailed ? "p-4 sm:p-5" : "p-3"
       }`}
     >
-      <div className="mb-2 flex items-center justify-between">
-        <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
-          System Architecture
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-accent">
+          <span className="size-1.5 rounded-full bg-accent-vivid" aria-hidden="true" />
+          Architecture Blueprint
         </span>
+        {badge && (
+          <span className="rounded-md border border-subtle bg-card/90 px-2 py-0.5 font-mono text-[10px] text-muted">
+            {badge}
+          </span>
+        )}
       </div>
       {content}
     </div>

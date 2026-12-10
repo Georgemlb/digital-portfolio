@@ -7,9 +7,22 @@ export function ContactTile() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="bento-card scroll-mt-24 rounded-3xl p-6 sm:p-8"
+      className="bento-card relative scroll-mt-24 overflow-hidden rounded-3xl p-6 sm:p-8"
     >
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-accent-vivid/50 via-accent-vivid/15 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -bottom-24 size-64 rounded-full opacity-45 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, color-mix(in srgb, var(--accent-vivid) 18%, transparent) 0%, transparent 70%)",
+        }}
+      />
+
+      <div className="relative z-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
           <span className="font-mono text-xs uppercase tracking-wider text-accent">
             04 // Let&apos;s Connect
@@ -31,7 +44,7 @@ export function ContactTile() {
             <CopyEmailButton
               label="Copy Email"
               variant="primary"
-              className="flex-1"
+              className="flex-1 shadow-[0_6px_20px_-6px_rgba(249,115,22,0.5)]"
             />
 
             <a
@@ -63,7 +76,7 @@ export function ContactTile() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex min-h-10 flex-1 items-center justify-between rounded-xl border border-subtle bg-card-elevated/60 px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-subtle-strong hover:text-fg"
+                  className="group inline-flex min-h-10 flex-1 items-center justify-between rounded-xl border border-subtle bg-card-elevated/60 px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-accent/50 hover:text-fg"
                 >
                   <span className="truncate">
                     {social.label} · {social.handle}
