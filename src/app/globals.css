@@ -19,9 +19,14 @@
   --accent-soft: rgba(180, 59, 9, 0.1);
   --status-live: #15803d;
 
-  --shadow-ambient: rgba(22, 20, 18, 0.04);
-  --shadow-drop: rgba(22, 20, 18, 0.08);
-  --card-shadow: 0 1px 2px var(--shadow-ambient), 0 12px 28px -16px var(--shadow-drop);
+  /* Architectural surface & atmosphere tokens */
+  --specular-top: rgba(255, 255, 255, 0.85);
+  --headline-gradient: linear-gradient(120deg, #9a3412 0%, #c2410c 55%, #b43b09 100%);
+  --glow-primary: rgba(249, 115, 22, 0.11);
+  --glow-secondary: rgba(217, 119, 6, 0.08);
+
+  --card-shadow: 0 1px 2px rgba(22, 20, 18, 0.05), 0 14px 32px -18px rgba(22, 20, 18, 0.14);
+  --card-shadow-hover: 0 2px 6px rgba(22, 20, 18, 0.06), 0 20px 42px -18px rgba(22, 20, 18, 0.2);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -41,8 +46,13 @@
     --accent-soft: rgba(251, 146, 60, 0.14);
     --status-live: #4ade80;
 
-    --shadow-ambient: rgba(0, 0, 0, 0.45);
-    --shadow-drop: rgba(0, 0, 0, 0.65);
+    --specular-top: rgba(255, 255, 255, 0.07);
+    --headline-gradient: linear-gradient(120deg, #fb923c 0%, #fdba74 52%, #fbbf24 100%);
+    --glow-primary: rgba(249, 115, 22, 0.16);
+    --glow-secondary: rgba(251, 191, 36, 0.1);
+
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 18px 40px -20px rgba(0, 0, 0, 0.78);
+    --card-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.5), 0 24px 48px -18px rgba(0, 0, 0, 0.85);
   }
 }
 
@@ -62,8 +72,13 @@
   --accent-soft: rgba(251, 146, 60, 0.14);
   --status-live: #4ade80;
 
-  --shadow-ambient: rgba(0, 0, 0, 0.45);
-  --shadow-drop: rgba(0, 0, 0, 0.65);
+  --specular-top: rgba(255, 255, 255, 0.07);
+  --headline-gradient: linear-gradient(120deg, #fb923c 0%, #fdba74 52%, #fbbf24 100%);
+  --glow-primary: rgba(249, 115, 22, 0.16);
+  --glow-secondary: rgba(251, 191, 36, 0.1);
+
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 18px 40px -20px rgba(0, 0, 0, 0.78);
+  --card-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.5), 0 24px 48px -18px rgba(0, 0, 0, 0.85);
 }
 
 :root[data-theme="light"] {
@@ -113,19 +128,94 @@ body {
 .bento-card {
   background-color: var(--card);
   border: 1px solid var(--subtle);
-  box-shadow: var(--card-shadow);
-  transition: border-color 180ms ease, background-color 180ms ease;
+  box-shadow: inset 0 1px 0 var(--specular-top), var(--card-shadow);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bento-card:hover {
   border-color: var(--subtle-strong);
+  box-shadow: inset 0 1px 0 var(--specular-top), var(--card-shadow-hover);
 }
 
 .page-backdrop {
   background-image:
-    radial-gradient(ellipse 65% 45% at 88% 0%, rgba(249, 115, 22, 0.08), transparent 70%),
+    radial-gradient(ellipse 68% 48% at 86% 0%, var(--glow-primary), transparent 72%),
+    radial-gradient(ellipse 52% 42% at 8% 42%, var(--glow-secondary), transparent 72%),
     radial-gradient(var(--subtle) 1px, transparent 1px);
-  background-size: 100% 100%, 28px 28px;
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+.hero-horizon-grid {
+  background-image:
+    linear-gradient(to right, var(--subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--subtle) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(560px) rotateX(60deg) scale(1.25);
+  transform-origin: center top;
+  mask-image: radial-gradient(ellipse 78% 68% at 50% 18%, black 12%, transparent 76%);
+}
+
+.headline-accent-gradient {
+  background-image: var(--headline-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.diagram-blueprint-bg {
+  background-image: radial-gradient(var(--subtle-strong) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@keyframes diagram-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.diagram-flow-line {
+  stroke-dasharray: 4 4;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: diagram-dash 1.8s linear infinite;
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes bead-halo-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent-vivid) 22%, transparent);
+  }
+}
+
+.timeline-bead-active {
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: bead-halo-pulse 2.8s ease-in-out infinite;
+  }
 }
 
 /* Native top-layer modal dialog rules */

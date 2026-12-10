@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Code2, ExternalLink } from "lucide-react";
 import type { LayerId, Project } from "@/data/portfolio";
 import { ProjectArchitectureDiagram } from "@/components/project-architecture-diagram";
+import { SpotlightCard } from "@/components/spotlight-card";
 
 const accentDotMap: Record<LayerId, string> = {
   frontend: "bg-accent-vivid",
@@ -16,7 +17,7 @@ interface ProjectTrackCardProps {
 
 export function ProjectTrackCard({ project, index }: ProjectTrackCardProps) {
   return (
-    <article className="bento-card relative rounded-3xl p-6 transition-colors duration-200 hover:border-accent/40 sm:p-7">
+    <SpotlightCard as="article" className="p-6 sm:p-7">
       {/* Top Milestone Track Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-subtle pb-4">
         <div className="flex items-center gap-2.5">
@@ -105,9 +106,12 @@ export function ProjectTrackCard({ project, index }: ProjectTrackCardProps) {
         <div className="flex flex-col justify-between gap-4 lg:col-span-5">
           <ProjectArchitectureDiagram slug={project.slug} variant="compact" />
 
-          <div className="grid grid-cols-3 gap-2.5 rounded-2xl border border-subtle bg-card-elevated/60 p-3.5">
+          <div className="grid grid-cols-3 gap-2">
             {project.metrics.map((metric) => (
-              <div key={metric.label}>
+              <div
+                key={metric.label}
+                className="rounded-xl border border-subtle bg-card-elevated/70 px-3 py-2.5"
+              >
                 <div className="font-mono text-sm font-semibold text-fg">
                   {metric.value}
                 </div>
@@ -121,10 +125,13 @@ export function ProjectTrackCard({ project, index }: ProjectTrackCardProps) {
           <div className="flex items-center justify-between gap-3">
             <Link
               href={`/projects/${project.slug}`}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-subtle bg-card-elevated px-3.5 py-2 text-xs font-semibold text-fg transition-colors hover:border-accent/50 hover:text-accent"
+              className="group inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-subtle bg-card-elevated px-3.5 py-2 text-xs font-semibold text-fg transition-colors hover:border-accent/50 hover:text-accent"
             >
               <span>Read Case Study</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              <ArrowUpRight
+                className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </Link>
 
             <div className="flex items-center gap-2">
@@ -134,7 +141,7 @@ export function ProjectTrackCard({ project, index }: ProjectTrackCardProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${project.title} GitHub repository`}
-                  className="inline-flex size-10 items-center justify-center rounded-xl border border-subtle text-muted transition-colors hover:border-subtle-strong hover:text-fg"
+                  className="inline-flex size-10 items-center justify-center rounded-xl border border-subtle text-muted transition-colors hover:border-accent/50 hover:text-fg"
                 >
                   <Code2 className="size-4" aria-hidden="true" />
                 </a>
@@ -151,7 +158,7 @@ export function ProjectTrackCard({ project, index }: ProjectTrackCardProps) {
                       : "noopener noreferrer"
                   }
                   aria-label={`${project.title} live demo`}
-                  className="inline-flex size-10 items-center justify-center rounded-xl border border-subtle text-muted transition-colors hover:border-subtle-strong hover:text-fg"
+                  className="inline-flex size-10 items-center justify-center rounded-xl border border-subtle text-muted transition-colors hover:border-accent/50 hover:text-fg"
                 >
                   <ExternalLink className="size-4" aria-hidden="true" />
                 </a>
@@ -160,6 +167,6 @@ export function ProjectTrackCard({ project, index }: ProjectTrackCardProps) {
           </div>
         </div>
       </div>
-    </article>
+    </SpotlightCard>
   );
 }
