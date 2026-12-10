@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import { stackLayers, type LayerId } from "@/data/portfolio";
 import { TechLogo } from "@/components/tech-logos";
 
 export function StackBentoTile() {
-  const prefersReducedMotion = useReducedMotion();
   const [filter, setFilter] = useState<LayerId | "all">("all");
 
   const visibleLayers =
@@ -34,26 +32,21 @@ export function StackBentoTile() {
         </div>
 
         <div
-          className="inline-flex rounded-xl border border-subtle bg-card-elevated p-1"
+          className="inline-flex flex-wrap rounded-xl border border-subtle bg-card-elevated p-1"
           role="group"
           aria-label="Filter stack by layer"
         >
           <button
             type="button"
+            aria-pressed={filter === "all"}
             onClick={() => setFilter("all")}
-            className={`relative rounded-lg px-2.5 py-1 font-mono text-xs font-medium transition-colors ${
-              filter === "all" ? "text-[#14110f]" : "text-muted hover:text-fg"
+            className={`min-h-9 rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
+              filter === "all"
+                ? "bg-accent-vivid text-[#14110f]"
+                : "text-muted hover:text-fg"
             }`}
           >
-            {filter === "all" && (
-              <motion.span
-                layoutId="stack-filter-pill"
-                transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                className="absolute inset-0 rounded-lg bg-accent-vivid"
-                aria-hidden="true"
-              />
-            )}
-            <span className="relative z-10">All</span>
+            All
           </button>
 
           {stackLayers.map((layer) => {
@@ -62,20 +55,15 @@ export function StackBentoTile() {
               <button
                 key={layer.id}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => setFilter(layer.id)}
-                className={`relative rounded-lg px-2.5 py-1 font-mono text-xs font-medium transition-colors ${
-                  isSelected ? "text-[#14110f]" : "text-muted hover:text-fg"
+                className={`min-h-9 rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
+                  isSelected
+                    ? "bg-accent-vivid text-[#14110f]"
+                    : "text-muted hover:text-fg"
                 }`}
               >
-                {isSelected && (
-                  <motion.span
-                    layoutId="stack-filter-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-lg bg-accent-vivid"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10">{layer.shortLabel}</span>
+                {layer.shortLabel}
               </button>
             );
           })}
@@ -84,17 +72,8 @@ export function StackBentoTile() {
 
       <div className="mt-5 grid gap-4 lg:grid-cols-3">
         {visibleLayers.map((layer, index) => (
-          <motion.div
+          <div
             key={layer.id}
-            layout={!prefersReducedMotion}
-            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
-            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{
-              duration: 0.35,
-              delay: index * 0.07,
-              ease: [0.22, 1, 0.36, 1],
-            }}
             className={`relative overflow-hidden rounded-2xl border border-subtle bg-card-elevated/55 p-4 ${
               filter !== "all" ? "lg:col-span-3" : ""
             }`}
@@ -130,35 +109,22 @@ export function StackBentoTile() {
                   : "grid-cols-2"
               }`}
             >
-              {layer.technologies.map((tech, techIdx) => (
-                <motion.div
+              {layer.technologies.map((tech) => (
+                <div
                   key={tech}
-                  initial={
-                    prefersReducedMotion ? undefined : { opacity: 0, y: 8 }
-                  }
-                  whileInView={
-                    prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
-                  }
-                  viewport={{ once: true, amount: 0.2 }}
-                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                  transition={{
-                    duration: 0.26,
-                    delay: Math.min(techIdx * 0.035, 0.25),
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
                   className="group flex flex-col items-start gap-2 rounded-xl border border-subtle bg-card p-3 transition-colors hover:border-accent/50"
                 >
                   <TechLogo
                     name={tech}
-                    className="size-5 text-muted transition-colors group-hover:text-accent-vivid"
+                    className="size-5 text-muted transition-colors group-hover:text-accent"
                   />
                   <span className="w-full truncate font-mono text-[11px] font-medium text-fg">
                     {tech}
                   </span>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>

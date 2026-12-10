@@ -27,7 +27,8 @@ export interface Profile {
     label: string;
   };
   email: string;
-  resumeUrl: string;
+  // Drop your real resume PDF into public/resume.pdf and set resumeUrl: "/resume.pdf"
+  resumeUrl?: string;
   socials: SocialLink[];
 }
 
@@ -96,7 +97,7 @@ export const profile: Profile = {
   avatarUrl: undefined,
   role: "Full-Stack Developer & CS Graduate",
   headline: "I build practical full-stack web apps and computer vision systems.",
-  bio: "Computer Science graduate from Ateneo de Davao University with hands-on experience shipping Laravel web portals, React & Django applications, Flutter mobile apps, and real-time YOLOv8 computer vision pipelines.",
+  bio: "Computer Science graduate from Ateneo de Davao University with hands-on experience shipping Laravel and Vue 3 / Inertia.js web portals, React / Next.js and TypeScript interfaces, and a dual-camera YOLOv8 & EasyOCR computer vision thesis.",
   location: "Davao City, Philippines",
   timezone: "Asia/Manila",
   availability: {
@@ -104,18 +105,20 @@ export const profile: Profile = {
     label: "Open to Junior Developer Roles",
   },
   email: "georgebalungay2@gmail.com",
-  resumeUrl: "/resume.pdf",
+  // Drop your real resume PDF into public/resume.pdf and set resumeUrl: "/resume.pdf"
+  resumeUrl: undefined,
   socials: [
     {
       label: "GitHub",
       href: "https://github.com/Georgemlb",
       handle: "@Georgemlb",
     },
-    {
-      label: "Email",
-      href: "mailto:georgebalungay2@gmail.com",
-      handle: "georgebalungay2@gmail.com",
-    },
+    // Uncomment and update once your LinkedIn profile is ready:
+    // {
+    //   label: "LinkedIn",
+    //   href: "https://linkedin.com/in/your-handle",
+    //   handle: "LinkedIn",
+    // },
   ],
 };
 
@@ -124,59 +127,53 @@ export const stackLayers: StackLayer[] = [
     id: "frontend",
     label: "Frontend & UI",
     shortLabel: "Frontend",
-    summary: "Responsive, component-driven interfaces with React, Vue.js, and Tailwind CSS.",
+    summary:
+      "Typed, component-driven interfaces with Vue 3, React, Inertia.js, and Tailwind CSS.",
     accentHex: "#f97316",
     technologies: [
+      "Vue 3",
       "React",
-      "Vue.js",
+      "TypeScript",
+      "Inertia.js",
       "Tailwind CSS",
-      "JavaScript",
       "Vite",
-      "HTML / CSS",
     ],
   },
   {
     id: "api",
-    label: "Backend & Mobile",
+    label: "Backend & Data",
     shortLabel: "Backend",
-    summary: "Server-side web frameworks, REST APIs, relational data, and Flutter mobile apps.",
+    summary:
+      "Full-stack web applications, authentication, relational schemas, and containerized deployments.",
     accentHex: "#fb923c",
     technologies: [
       "Laravel",
-      "Django",
-      "Python",
       "PHP",
-      "Flutter",
+      "PostgreSQL",
+      "Next.js",
+      "Docker",
       "SQL",
     ],
   },
   {
     id: "data",
-    label: "AI/CV & Tools",
+    label: "AI/CV & Tooling",
     shortLabel: "AI & Tools",
-    summary: "Real-time object detection, OCR pipelines, version control, and deployment.",
+    summary:
+      "Real-time object detection, OCR pipelines, version control, and cloud deployment.",
     accentHex: "#d97706",
     technologies: [
+      "Python",
       "YOLOv8",
       "EasyOCR",
       "Roboflow",
       "Git & GitHub",
-      "Linux",
       "Vercel",
     ],
   },
 ];
 
 export const experience: ExperienceItem[] = [
-  {
-    period: "2025",
-    role: "Junior Developer (OJT)",
-    organization: "Arisen Lab",
-    location: "Davao City, Philippines",
-    impact:
-      "Contributed to the AIM Global Citizenship Fund (GCF) portal built with Laravel in collaboration with the Ateneo Internationalization for Mindanao Office, RIISSEL, and UITO—supporting feature development, debugging, system testing, and documentation.",
-    highlights: ["Laravel", "Web Development", "System Testing"],
-  },
   {
     period: "2026",
     role: "B.S. in Computer Science",
@@ -185,6 +182,15 @@ export const experience: ExperienceItem[] = [
     impact:
       "Completed undergraduate studies in Computer Science and built a dual-camera Real-Time Multi-Stage Vehicle Orientation Classification & License Plate Recognition thesis using YOLOv8, EasyOCR, Roboflow, structured pruning, and quantization-aware training.",
     highlights: ["Computer Science", "YOLOv8 & EasyOCR", "Model Optimization"],
+  },
+  {
+    period: "2025",
+    role: "Junior Developer (OJT)",
+    organization: "Arisen Lab",
+    location: "Davao City, Philippines",
+    impact:
+      "Contributed to the AIM Global Citizenship Fund (GCF) portal built with Laravel in collaboration with the Ateneo Internationalization for Mindanao Office, RIISSEL, and UITO—supporting feature development, debugging, system testing, and documentation.",
+    highlights: ["Laravel", "Web Development", "System Testing"],
   },
 ];
 

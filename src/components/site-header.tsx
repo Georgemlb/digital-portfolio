@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "motion/react";
-import { Moon, Sun, Terminal } from "lucide-react";
+import { FileDown, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { toggleColorScheme, useResolvedTheme } from "@/lib/theme";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -24,61 +23,74 @@ const navLinks = [
 export function SiteHeader({ onOpenCommandPalette }: SiteHeaderProps) {
   const pathname = usePathname();
   const theme = useResolvedTheme();
-  const prefersReducedMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36);
+    let rafId = 0;
 
-      if (pathname !== "/") return;
-      if (window.scrollY < 180) {
+    const updateScrollState = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 36);
+
+      if (pathname !== "/") {
         setActiveSection(null);
-      } else if (
-        window.innerHeight + window.scrollY >=
+        return;
+      }
+
+      if (scrollY < 160) {
+        setActiveSection(null);
+        return;
+      }
+
+      if (
+        window.innerHeight + scrollY >=
         document.documentElement.scrollHeight - 48
       ) {
         setActiveSection("contact");
+        return;
+      }
+
+      const probeY = scrollY + 150;
+      let current: string | null = null;
+      for (const link of navLinks) {
+        const el = document.getElementById(link.id);
+        if (el && el.offsetTop <= probeY) {
+          current = link.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(updateScrollState);
       }
     };
 
-    onScroll();
+    updateScrollState();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [pathname]);
 
   useEffect(() => {
-    if (pathname !== "/") {
-      return;
-    }
-
-    const elements = navLinks
-      .map((link) => document.getElementById(link.id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (window.scrollY < 180) return;
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              Math.abs(a.boundingClientRect.top) -
-              Math.abs(b.boundingClientRect.top)
-          );
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: 0 }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [pathname]);
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   const displayedActiveSection = pathname === "/" ? activeSection : null;
 
@@ -91,15 +103,16 @@ export function SiteHeader({ onOpenCommandPalette }: SiteHeaderProps) {
         }`}
       >
         <div
-          className={`mx-auto flex items-center justify-between transition-all duration-300 ${
+          className={`mx-auto flex items-center justify-between gap-2 transition-all duration-300 ${
             scrolled
-              ? "h-13 max-w-4xl rounded-full border border-subtle-strong bg-card/85 px-4 shadow-lg backdrop-blur-xl sm:px-5"
-              : "h-16 max-w-6xl border-b border-subtle bg-canvas/85 px-4 backdrop-blur-md sm:px-6 lg:px-8"
+              ? "h-14 max-w-4xl rounded-full border border-subtle-strong bg-card/90 px-3.5 shadow-lg backdrop-blur-xl sm:px-5"
+              : "h-16 max-w-6xl border-b border-subtle bg-canvas/90 px-4 backdrop-blur-md sm:px-6 lg:px-8"
           }`}
         >
           <Link
             href="/"
-            className="group inline-flex items-center gap-2.5 font-medium tracking-tight text-fg"
+            onClick={() => setMobileMenuOpen(false)}
+            className="group inline-flex min-h-10 shrink-0 items-center gap-2.5 whitespace-nowrap font-medium tracking-tight text-fg"
           >
             <span className="inline-flex size-8 items-center justify-center rounded-lg border border-subtle bg-card text-fg transition-colors group-hover:border-accent/50">
               <BrandMark className="size-[22px] transition-transform duration-200 group-hover:scale-105" />
@@ -109,7 +122,7 @@ export function SiteHeader({ onOpenCommandPalette }: SiteHeaderProps) {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-2 md:flex"
+            className="hidden items-center gap-1 md:flex"
           >
             {navLinks.map((link) => {
               const isActive = displayedActiveSection === link.id;
@@ -118,44 +131,35 @@ export function SiteHeader({ onOpenCommandPalette }: SiteHeaderProps) {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`group relative inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-xs transition-colors ${
-                    isActive ? "text-fg" : "text-muted hover:text-fg"
+                  className={`inline-flex min-h-9 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 font-mono text-xs transition-colors ${
+                    isActive
+                      ? "border border-accent/30 bg-accent-soft text-fg"
+                      : "border border-transparent text-muted hover:text-fg"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={
-                        prefersReducedMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 380, damping: 30 }
-                      }
-                      className="absolute inset-0 rounded-full border border-accent/30 bg-accent-soft"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="relative z-10 text-accent">{link.num}</span>
-                  <span className="relative z-10 text-subtle-strong">
-                    {"//"}
-                  </span>
-                  <span className="relative z-10">{link.label}</span>
+                  <span className="text-accent">{link.num}</span>
+                  <span className="text-subtle-strong">{"//"}</span>
+                  <span>{link.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
-              onClick={onOpenCommandPalette}
-              aria-label="Open command palette and terminal"
-              className={`inline-flex items-center gap-2 border border-subtle bg-card px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-accent/50 hover:text-fg ${
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenCommandPalette();
+              }}
+              aria-label="Open command palette"
+              className={`inline-flex h-10 items-center gap-2 whitespace-nowrap border border-subtle bg-card px-2.5 text-xs font-medium text-muted transition-colors hover:border-accent/50 hover:text-fg sm:px-3 ${
                 scrolled ? "rounded-full" : "rounded-xl"
               }`}
             >
-              <Terminal className="size-3.5 text-accent" aria-hidden="true" />
+              <Search className="size-4 text-accent" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
-              <kbd className="rounded bg-card-elevated px-1.5 py-0.5 font-mono text-[10px] text-fg">
+              <kbd className="hidden rounded bg-card-elevated px-1.5 py-0.5 font-mono text-[10px] text-fg lg:inline">
                 Ctrl K
               </kbd>
             </button>
@@ -164,20 +168,88 @@ export function SiteHeader({ onOpenCommandPalette }: SiteHeaderProps) {
               type="button"
               onClick={() => toggleColorScheme()}
               aria-label={
-                theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+                theme === "dark"
+                  ? "Switch to light mode"
+                  : theme === "light"
+                    ? "Switch to dark mode"
+                    : "Toggle color scheme"
               }
-              className={`inline-flex size-9 items-center justify-center border border-subtle bg-card text-muted transition-colors hover:border-accent/50 hover:text-fg ${
+              className={`inline-flex size-10 items-center justify-center border border-subtle bg-card text-muted transition-colors hover:border-accent/50 hover:text-fg ${
                 scrolled ? "rounded-full" : "rounded-xl"
               }`}
             >
               {theme === "dark" ? (
                 <Sun className="size-4" aria-hidden="true" />
-              ) : (
+              ) : theme === "light" ? (
                 <Moon className="size-4" aria-hidden="true" />
+              ) : (
+                <span className="size-4 rounded-full border border-current opacity-60" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className={`inline-flex size-10 items-center justify-center border border-subtle bg-card text-fg transition-colors hover:border-accent/50 md:hidden ${
+                scrolled ? "rounded-full" : "rounded-xl"
+              }`}
+            >
+              {mobileMenuOpen ? (
+                <X className="size-4" aria-hidden="true" />
+              ) : (
+                <Menu className="size-4" aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile navigation"
+            className="mx-auto mt-2 max-w-4xl rounded-2xl border border-subtle-strong bg-card p-3 shadow-xl md:hidden"
+          >
+            <div className="flex flex-col gap-1">
+              {navLinks.map((link) => {
+                const isActive = displayedActiveSection === link.id;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 font-mono text-sm transition-colors ${
+                      isActive
+                        ? "bg-accent-soft text-fg font-semibold"
+                        : "text-muted hover:bg-card-elevated hover:text-fg"
+                    }`}
+                  >
+                    <span className="text-accent">{link.num}</span>
+                    <span className="text-subtle-strong">{"//"}</span>
+                    <span>{link.label}</span>
+                  </Link>
+                );
+              })}
+
+              {profile.resumeUrl && (
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="mt-1 flex min-h-11 items-center gap-2 rounded-xl border border-subtle bg-card-elevated px-3 py-2 text-sm font-medium text-fg transition-colors hover:border-subtle-strong"
+                >
+                  <FileDown className="size-4 text-accent" aria-hidden="true" />
+                  <span>Resume PDF</span>
+                </a>
+              )}
+            </div>
+          </nav>
+        )}
       </header>
     </>
   );

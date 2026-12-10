@@ -3,37 +3,71 @@
 :root {
   color-scheme: light dark;
 
-  &:has(> head > meta[name="color-scheme"][content="dark"]) {
-    color-scheme: dark;
-  }
-  &:has(> head > meta[name="color-scheme"][content="light"]) {
-    color-scheme: light;
-  }
+  --canvas: #f7f5f2;
+  --card: #ffffff;
+  --card-elevated: #f1ede7;
+  --fg: #161412;
+  --muted: #635d56;
+  --subtle: rgba(22, 20, 18, 0.08);
+  --subtle-strong: rgba(22, 20, 18, 0.17);
 
-  --canvas: light-dark(#f7f5f2, #0e0d0c);
-  --card: light-dark(#ffffff, #161412);
-  --card-elevated: light-dark(#f1ede7, #1f1c19);
-  --fg: light-dark(#161412, #f7f4ef);
-  --muted: light-dark(#635d56, #a39b91);
-  --subtle: light-dark(rgba(22, 20, 18, 0.08), rgba(247, 244, 239, 0.08));
-  --subtle-strong: light-dark(rgba(22, 20, 18, 0.17), rgba(247, 244, 239, 0.17));
-
-  --accent: light-dark(#ea580c, #fb923c);
+  /* Accessible light-mode text accents (>= 4.5:1 on #ffffff, #f7f5f2, #f1ede7) */
+  --accent: #b43b09;
   --accent-vivid: #f97316;
-  --accent-amber: light-dark(#d97706, #fbbf24);
-  --accent-coral: light-dark(#c2410c, #fdba74);
-  --accent-soft: light-dark(rgba(234, 88, 12, 0.1), rgba(251, 146, 60, 0.14));
-  --status-live: light-dark(#16a34a, #4ade80);
+  --accent-amber: #9a3412;
+  --accent-coral: #9a3412;
+  --accent-soft: rgba(180, 59, 9, 0.1);
+  --status-live: #15803d;
 
-  --contrib-0: light-dark(#ece6de, #211e1b);
-  --contrib-1: light-dark(#fed7aa, #4a2510);
-  --contrib-2: light-dark(#fdba74, #873a10);
-  --contrib-3: light-dark(#f97316, #c85212);
-  --contrib-4: light-dark(#c2410c, #fb923c);
-
-  --shadow-ambient: light-dark(rgba(22, 20, 18, 0.04), rgba(0, 0, 0, 0.45));
-  --shadow-drop: light-dark(rgba(22, 20, 18, 0.08), rgba(0, 0, 0, 0.65));
+  --shadow-ambient: rgba(22, 20, 18, 0.04);
+  --shadow-drop: rgba(22, 20, 18, 0.08);
   --card-shadow: 0 1px 2px var(--shadow-ambient), 0 12px 28px -16px var(--shadow-drop);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --canvas: #0e0d0c;
+    --card: #161412;
+    --card-elevated: #1f1c19;
+    --fg: #f7f4ef;
+    --muted: #a39b91;
+    --subtle: rgba(247, 244, 239, 0.08);
+    --subtle-strong: rgba(247, 244, 239, 0.17);
+
+    --accent: #fb923c;
+    --accent-amber: #fbbf24;
+    --accent-coral: #fdba74;
+    --accent-soft: rgba(251, 146, 60, 0.14);
+    --status-live: #4ade80;
+
+    --shadow-ambient: rgba(0, 0, 0, 0.45);
+    --shadow-drop: rgba(0, 0, 0, 0.65);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0e0d0c;
+  --card: #161412;
+  --card-elevated: #1f1c19;
+  --fg: #f7f4ef;
+  --muted: #a39b91;
+  --subtle: rgba(247, 244, 239, 0.08);
+  --subtle-strong: rgba(247, 244, 239, 0.17);
+
+  --accent: #fb923c;
+  --accent-amber: #fbbf24;
+  --accent-coral: #fdba74;
+  --accent-soft: rgba(251, 146, 60, 0.14);
+  --status-live: #4ade80;
+
+  --shadow-ambient: rgba(0, 0, 0, 0.45);
+  --shadow-drop: rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 @theme inline {
@@ -71,6 +105,11 @@ body {
   overflow-x: clip;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .bento-card {
   background-color: var(--card);
   border: 1px solid var(--subtle);
@@ -82,32 +121,14 @@ body {
   border-color: var(--subtle-strong);
 }
 
-.bento-grid-bg {
-  background-image: radial-gradient(var(--subtle) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.ambient-dot-canvas {
+.page-backdrop {
   background-image:
-    radial-gradient(color-mix(in srgb, var(--fg) 10%, transparent) 1px, transparent 1px),
-    radial-gradient(color-mix(in srgb, var(--accent-vivid) 8%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px, 112px 112px;
-  background-position: 0 0, 14px 14px;
-  mask-image: radial-gradient(ellipse 92% 85% at 50% 35%, black 35%, transparent 100%);
+    radial-gradient(ellipse 65% 45% at 88% 0%, rgba(249, 115, 22, 0.08), transparent 70%),
+    radial-gradient(var(--subtle) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
 }
 
-/* Subtle receding perspective grid (lokkeestudios-inspired, kahel-minimalist) */
-.hero-perspective-grid {
-  background-image:
-    linear-gradient(to right, var(--subtle) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--subtle) 1px, transparent 1px);
-  background-size: 42px 42px;
-  transform: perspective(520px) rotateX(62deg) scale(1.35);
-  transform-origin: center top;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, black 15%, transparent 78%);
-}
-
-/* Native top-layer modal dialog rules (Modern Web Guidance) */
+/* Native top-layer modal dialog rules */
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -115,7 +136,7 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: light-dark(rgba(22, 20, 18, 0.35), rgba(8, 7, 6, 0.74));
+  background-color: rgba(14, 13, 12, 0.55);
   backdrop-filter: blur(6px);
 }
 
@@ -146,25 +167,7 @@ dialog[open] {
   }
 }
 
-/* Opt-in telemetry signal bar animation */
-@keyframes signal-eq {
-  0%,
-  100% {
-    transform: scaleY(0.38);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-.signal-bar {
-  transform-origin: bottom;
-  @media (prefers-reduced-motion: no-preference) {
-    animation: signal-eq 1.4s ease-in-out infinite;
-  }
-}
-
-/* Native CSS Scroll-Driven Progress Bar (Modern Web Guidance) */
+/* Native CSS Scroll-Driven Progress Bar */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
     @keyframes kahel-scroll-progress {
@@ -177,27 +180,10 @@ dialog[open] {
     }
 
     .scroll-progress-native {
+      opacity: 1;
       transform-origin: 0 50%;
       animation: kahel-scroll-progress auto linear;
       animation-timeline: scroll(root block);
     }
-  }
-}
-
-/* Subtle glowing pulse for active scroll timeline beads */
-@keyframes timeline-bead-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 4px var(--accent-soft);
-  }
-  50% {
-    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent-vivid) 22%, transparent);
-  }
-}
-
-.timeline-node-glow {
-  box-shadow: 0 0 0 4px var(--accent-soft);
-  @media (prefers-reduced-motion: no-preference) {
-    animation: timeline-bead-glow 2.8s ease-in-out infinite;
   }
 }
