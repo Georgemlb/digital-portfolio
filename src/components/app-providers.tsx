@@ -56,10 +56,6 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
   return (
     <CommandPaletteContext.Provider value={{ openCommandPalette }}>
-      <div
-        aria-hidden="true"
-        className="page-backdrop pointer-events-none fixed inset-0 -z-10"
-      />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-xl focus:bg-accent-vivid focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#14110f] focus:shadow-lg"

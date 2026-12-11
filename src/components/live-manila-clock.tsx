@@ -23,8 +23,8 @@ export function LiveManilaClock() {
 
   return (
     <div className="mt-1 flex items-baseline gap-2">
-      <Clock className="size-4 text-accent" aria-hidden="true" />
-      <span className="font-mono text-2xl font-semibold tracking-tight text-fg tabular-nums">
+      <Clock className="size-4 text-muted" aria-hidden="true" />
+      <span className="font-mono text-xl font-semibold tracking-tight text-fg tabular-nums">
         {timeString}
       </span>
     </div>
