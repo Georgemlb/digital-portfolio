@@ -11,24 +11,28 @@ export function HeroProfileTile() {
 
   return (
     <section
-      aria-label="Profile and availability"
+      aria-label="Profile and location"
       className="bento-card hero-enter flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7"
       style={{ animationDelay: "80ms" }}
     >
-      {/* Top Row: Calm Inline Availability */}
-      <div className="flex items-center gap-2 text-xs font-medium text-fg">
-        <span
-          aria-hidden="true"
-          className={`size-2 shrink-0 rounded-full ${
-            profile.availability.available ? "bg-status-live" : "bg-muted"
-          }`}
-        />
-        <span>{profile.availability.label}</span>
+      {/* Top Row: Minimal Location & Live Time Ticker */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-subtle pb-3.5 text-xs text-muted">
+        <span className="inline-flex items-center gap-1.5">
+          <MapPin className="size-3.5 shrink-0 text-accent" aria-hidden="true" />
+          <span>Davao City, PH</span>
+        </span>
+        <LiveManilaClock inline />
       </div>
 
-      {/* Center: Monogram / Avatar + Identity */}
+      {/* Center: Kahel-Ringed Orbit GB Monogram Crest + Identity */}
       <div className="my-5 flex items-center gap-4">
-        <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-subtle bg-card-elevated/60">
+        <div
+          className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-accent/35 bg-card-elevated/70 shadow-sm"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent-vivid) 16%, transparent), transparent 72%)",
+          }}
+        >
           {profile.avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -50,10 +54,6 @@ export function HeroProfileTile() {
             {profile.name}
           </h2>
           <p className="mt-0.5 text-xs text-muted">{profile.role}</p>
-          <div className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-muted">
-            <MapPin className="size-3.5 shrink-0 text-muted" aria-hidden="true" />
-            <span>{profile.location}</span>
-          </div>
         </div>
       </div>
 
@@ -73,42 +73,33 @@ export function HeroProfileTile() {
         </div>
       </div>
 
-      {/* Bottom: Local Time + Direct Links */}
-      <div className="space-y-4 border-t border-subtle pt-4">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
-            Local Time · {profile.timezone}
-          </p>
-          <LiveManilaClock />
-        </div>
-
-        <div className="grid grid-cols-2 gap-2">
-          {quickLinks.map((link) => {
-            const isMailto = link.href.startsWith("mailto:");
-            return (
-              <a
-                key={link.label}
-                href={link.href}
-                target={isMailto ? undefined : "_blank"}
-                rel={isMailto ? undefined : "noopener noreferrer"}
-                className="group inline-flex min-h-10 items-center justify-between rounded-xl border border-subtle bg-canvas/50 px-3 py-2 text-xs font-medium text-muted transition-colors hover:border-subtle-strong hover:text-fg"
-              >
-                <span className="truncate">{link.label}</span>
-                {isMailto ? (
-                  <Mail
-                    className="size-3.5 shrink-0 transition-colors group-hover:text-accent"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <ArrowUpRight
-                    className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                    aria-hidden="true"
-                  />
-                )}
-              </a>
-            );
-          })}
-        </div>
+      {/* Bottom: Direct Links */}
+      <div className="grid grid-cols-2 gap-2 border-t border-subtle pt-4">
+        {quickLinks.map((link) => {
+          const isMailto = link.href.startsWith("mailto:");
+          return (
+            <a
+              key={link.label}
+              href={link.href}
+              target={isMailto ? undefined : "_blank"}
+              rel={isMailto ? undefined : "noopener noreferrer"}
+              className="group inline-flex min-h-10 items-center justify-between rounded-xl border border-subtle bg-canvas/50 px-3 py-2 text-xs font-medium text-muted transition-colors hover:border-accent/45 hover:text-fg"
+            >
+              <span className="truncate">{link.label}</span>
+              {isMailto ? (
+                <Mail
+                  className="size-3.5 shrink-0 transition-colors group-hover:text-accent"
+                  aria-hidden="true"
+                />
+              ) : (
+                <ArrowUpRight
+                  className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                  aria-hidden="true"
+                />
+              )}
+            </a>
+          );
+        })}
       </div>
     </section>
   );

@@ -9,7 +9,7 @@ export function StackBentoTile() {
       className="bento-card scroll-mt-24 rounded-3xl p-6 sm:p-8"
     >
       <div>
-        <span className="font-mono text-xs uppercase tracking-wider text-muted">
+        <span className="font-mono text-xs uppercase tracking-wider text-accent">
           Stack
         </span>
         <h2
@@ -26,7 +26,13 @@ export function StackBentoTile() {
             key={layer.id}
             className="py-5 first:pt-0 last:pb-0 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0"
           >
-            <h3 className="text-sm font-semibold text-fg">{layer.label}</h3>
+            <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-fg">
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-accent-vivid"
+              />
+              <span>{layer.label}</span>
+            </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-muted">
               {layer.summary}
             </p>
@@ -35,11 +41,11 @@ export function StackBentoTile() {
               {layer.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="inline-flex items-center gap-2 rounded-lg border border-subtle bg-canvas/60 px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-subtle-strong"
+                  className="group inline-flex items-center gap-2 rounded-lg border border-subtle bg-canvas/60 px-2.5 py-1.5 text-xs font-medium text-fg transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/45 hover:bg-accent-soft/40"
                 >
                   <TechLogo
                     name={tech}
-                    className="size-3.5 shrink-0 text-muted"
+                    className="size-3.5 shrink-0 text-muted transition-transform duration-200 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:text-accent"
                   />
                   <span>{tech}</span>
                 </span>

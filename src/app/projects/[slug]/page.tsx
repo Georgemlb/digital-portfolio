@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import { ProjectArchitectureDiagram } from "@/components/project-architecture-diagram";
+import { Reveal } from "@/components/reveal";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -151,106 +152,114 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
       {/* Case Study Sections */}
       <div className="mt-6 space-y-5">
-        <section className="bento-card rounded-3xl p-6 sm:p-8">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-            Context
-          </span>
-          <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
-            Problem Statement
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-            {project.caseStudy.problem}
-          </p>
-        </section>
-
-        <section className="bento-card rounded-3xl p-6 sm:p-8">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-            Implementation
-          </span>
-          <div className="mt-1 flex items-center gap-2">
-            <Layers className="size-4 text-muted" aria-hidden="true" />
-            <h2 className="text-lg font-semibold tracking-tight text-fg">
-              System Architecture
+        <Reveal>
+          <section className="bento-card rounded-3xl p-6 sm:p-8">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
+              Context
+            </span>
+            <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
+              Problem Statement
             </h2>
-          </div>
+            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+              {project.caseStudy.problem}
+            </p>
+          </section>
+        </Reveal>
 
-          <div className="mt-4">
-            <ProjectArchitectureDiagram
-              slug={project.slug}
-              variant="detailed"
-            />
-          </div>
+        <Reveal delayMs={40}>
+          <section className="bento-card rounded-3xl p-6 sm:p-8">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
+              Implementation
+            </span>
+            <div className="mt-1 flex items-center gap-2">
+              <Layers className="size-4 text-accent" aria-hidden="true" />
+              <h2 className="text-lg font-semibold tracking-tight text-fg">
+                System Architecture
+              </h2>
+            </div>
 
-          <ul className="mt-5 space-y-3">
-            {project.caseStudy.architecture.map((point) => (
-              <li
-                key={point}
-                className="flex items-start gap-2.5 text-sm leading-relaxed text-muted"
-              >
-                <CheckCircle2
-                  className="mt-0.5 size-4 shrink-0 text-muted"
-                  aria-hidden="true"
-                />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+            <div className="mt-4">
+              <ProjectArchitectureDiagram
+                slug={project.slug}
+                variant="detailed"
+              />
+            </div>
 
-        <section className="bento-card rounded-3xl p-6 sm:p-8">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-            Trade-offs
-          </span>
-          <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
-            Key Engineering Decisions
-          </h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {project.caseStudy.decisions.map((decision) => (
-              <div
-                key={decision.title}
-                className="rounded-2xl border border-subtle bg-card-elevated/40 p-4"
-              >
-                <h3 className="text-sm font-semibold text-fg">
-                  {decision.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
-                  {decision.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+            <ul className="mt-5 space-y-3">
+              {project.caseStudy.architecture.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-muted"
+                >
+                  <CheckCircle2
+                    className="mt-0.5 size-4 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
 
-        <section className="bento-card rounded-3xl p-6 sm:p-8">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-            Impact
-          </span>
-          <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
-            Outcome
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-            {project.caseStudy.outcome}
-          </p>
-        </section>
+        <Reveal delayMs={60}>
+          <section className="bento-card rounded-3xl p-6 sm:p-8">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
+              Trade-offs
+            </span>
+            <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
+              Key Engineering Decisions
+            </h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {project.caseStudy.decisions.map((decision) => (
+                <div
+                  key={decision.title}
+                  className="rounded-2xl border border-subtle bg-card-elevated/40 p-4 transition-colors hover:border-accent/35"
+                >
+                  <h3 className="text-sm font-semibold text-fg">
+                    {decision.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+                    {decision.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </Reveal>
+
+        <Reveal delayMs={80}>
+          <section className="bento-card rounded-3xl p-6 sm:p-8">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
+              Impact
+            </span>
+            <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
+              Outcome
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+              {project.caseStudy.outcome}
+            </p>
+          </section>
+        </Reveal>
       </div>
 
       {/* Next Project */}
       <div className="mt-8">
         <Link
           href={`/projects/${nextProject.slug}`}
-          className="bento-card group flex items-center justify-between rounded-3xl p-6 transition-colors"
+          className="bento-card group flex items-center justify-between rounded-3xl p-6 transition-colors hover:border-accent/45"
         >
           <div>
-            <span className="font-mono text-xs uppercase tracking-wider text-muted">
+            <span className="font-mono text-xs uppercase tracking-wider text-accent">
               Next Case Study
             </span>
-            <div className="mt-1 text-lg font-semibold text-fg group-hover:underline">
+            <div className="mt-1 text-lg font-semibold text-fg transition-colors group-hover:text-accent">
               {nextProject.title}
             </div>
             <p className="text-xs text-muted">{nextProject.tagline}</p>
           </div>
           <ArrowRight
-            className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-fg"
+            className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent"
             aria-hidden="true"
           />
         </Link>
