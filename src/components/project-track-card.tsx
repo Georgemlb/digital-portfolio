@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Code2, ExternalLink } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { ProjectArchitectureDiagram } from "@/components/project-architecture-diagram";
+import { SpotlightCard } from "@/components/spotlight-card";
 
 interface ProjectTrackCardProps {
   project: Project;
@@ -11,7 +12,7 @@ export function ProjectTrackCard({ project }: ProjectTrackCardProps) {
   const isLive = project.status.toLowerCase() === "live";
 
   return (
-    <article className="bento-card rounded-3xl p-6 sm:p-8">
+    <SpotlightCard as="article" className="p-6 sm:p-8">
       {/* Top Status + Links Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-subtle pb-4">
         <div className="flex items-center gap-2 font-mono text-xs">
@@ -37,9 +38,12 @@ export function ProjectTrackCard({ project }: ProjectTrackCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${project.title} GitHub repository`}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-subtle bg-canvas/50 px-2.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-subtle-strong hover:text-fg"
+              className="group inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-subtle bg-canvas/50 px-2.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-accent/45 hover:text-fg"
             >
-              <Code2 className="size-3.5" aria-hidden="true" />
+              <Code2
+                className="size-3.5 transition-colors group-hover:text-accent"
+                aria-hidden="true"
+              />
               <span>Code</span>
             </a>
           )}
@@ -53,10 +57,13 @@ export function ProjectTrackCard({ project }: ProjectTrackCardProps) {
                   : "noopener noreferrer"
               }
               aria-label={`${project.title} live demo`}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-subtle bg-canvas/50 px-2.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-subtle-strong hover:text-fg"
+              className="group inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-subtle bg-canvas/50 px-2.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-accent/45 hover:text-fg"
             >
               <span>Live</span>
-              <ExternalLink className="size-3.5" aria-hidden="true" />
+              <ExternalLink
+                className="size-3.5 transition-colors group-hover:text-accent"
+                aria-hidden="true"
+              />
             </a>
           )}
         </div>
@@ -72,7 +79,7 @@ export function ProjectTrackCard({ project }: ProjectTrackCardProps) {
             <h3 className="inline-flex items-center gap-2 text-xl font-semibold tracking-tight text-fg transition-colors group-hover:text-accent sm:text-2xl">
               <span>{project.title}</span>
               <ArrowUpRight
-                className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                className="size-4 shrink-0 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </h3>
@@ -89,7 +96,7 @@ export function ProjectTrackCard({ project }: ProjectTrackCardProps) {
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-md border border-subtle bg-canvas/60 px-2.5 py-1 font-mono text-[11px] text-muted"
+                className="rounded-md border border-subtle bg-canvas/60 px-2.5 py-1 font-mono text-[11px] text-muted transition-colors hover:border-accent/35 hover:text-fg"
               >
                 {tech}
               </span>
@@ -99,7 +106,7 @@ export function ProjectTrackCard({ project }: ProjectTrackCardProps) {
           <div className="mt-5">
             <Link
               href={`/projects/${project.slug}`}
-              className="group inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-subtle bg-card-elevated px-3.5 py-2 text-xs font-semibold text-fg transition-colors hover:border-subtle-strong hover:text-accent"
+              className="group inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-subtle bg-card-elevated px-3.5 py-2 text-xs font-semibold text-fg transition-colors hover:border-accent/50 hover:text-accent"
             >
               <span>Read Case Study</span>
               <ArrowUpRight
@@ -127,6 +134,6 @@ export function ProjectTrackCard({ project }: ProjectTrackCardProps) {
           </div>
         </div>
       </div>
-    </article>
+    </SpotlightCard>
   );
 }
