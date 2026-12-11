@@ -58,17 +58,24 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       </Link>
 
       {/* Header Bento */}
-      <header className="bento-card relative mt-6 overflow-hidden rounded-3xl p-6 sm:p-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-accent-vivid/60 via-accent-vivid/20 to-transparent"
-        />
+      <header className="bento-card mt-6 rounded-3xl p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="rounded-full border border-subtle bg-card-elevated px-3 py-1 font-mono text-xs font-medium text-fg">
+          <div className="flex items-center gap-2 font-mono text-xs">
+            <span className="inline-flex items-center gap-1.5 font-medium text-fg">
+              <span
+                className={`size-2 rounded-full ${
+                  project.status.toLowerCase() === "live"
+                    ? "bg-status-live"
+                    : "bg-muted"
+                }`}
+                aria-hidden="true"
+              />
               {project.status}
             </span>
-            <span className="font-mono text-xs text-muted">{project.year}</span>
+            <span className="text-muted" aria-hidden="true">
+              ·
+            </span>
+            <span className="text-muted">{project.year}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -132,12 +139,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         {project.metrics.map((metric) => (
           <div
             key={metric.label}
-            className="bento-card relative overflow-hidden rounded-2xl p-5"
+            className="bento-card rounded-2xl p-5"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-accent-vivid/40 via-transparent to-transparent"
-            />
             <div className="font-mono text-2xl font-bold text-fg">
               {metric.value}
             </div>
@@ -147,18 +150,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       </section>
 
       {/* Case Study Sections */}
-      <div className="relative mt-6 space-y-5 pl-6 sm:pl-9">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-4 bottom-4 left-1.5 w-[2px] rounded-full bg-gradient-to-b from-accent-vivid via-accent/60 to-subtle sm:left-2.5"
-        />
-        <section className="bento-card relative rounded-3xl p-6 sm:p-8">
-          <span
-            aria-hidden="true"
-            className="timeline-bead-active pointer-events-none absolute top-7 -left-[23px] z-10 size-3 rounded-full border-2 border-accent-vivid bg-accent-vivid sm:-left-[31px]"
-          />
-          <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
-            01 // Context
+      <div className="mt-6 space-y-5">
+        <section className="bento-card rounded-3xl p-6 sm:p-8">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+            Context
           </span>
           <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
             Problem Statement
@@ -168,16 +163,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </p>
         </section>
 
-        <section className="bento-card relative rounded-3xl p-6 sm:p-8">
-          <span
-            aria-hidden="true"
-            className="timeline-bead-active pointer-events-none absolute top-7 -left-[23px] z-10 size-3 rounded-full border-2 border-accent-vivid bg-accent-vivid sm:-left-[31px]"
-          />
-          <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
-            02 // Implementation
+        <section className="bento-card rounded-3xl p-6 sm:p-8">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+            Implementation
           </span>
           <div className="mt-1 flex items-center gap-2">
-            <Layers className="size-4 text-accent" aria-hidden="true" />
+            <Layers className="size-4 text-muted" aria-hidden="true" />
             <h2 className="text-lg font-semibold tracking-tight text-fg">
               System Architecture
             </h2>
@@ -197,7 +188,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 className="flex items-start gap-2.5 text-sm leading-relaxed text-muted"
               >
                 <CheckCircle2
-                  className="mt-0.5 size-4 shrink-0 text-accent"
+                  className="mt-0.5 size-4 shrink-0 text-muted"
                   aria-hidden="true"
                 />
                 <span>{point}</span>
@@ -206,13 +197,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </ul>
         </section>
 
-        <section className="bento-card relative rounded-3xl p-6 sm:p-8">
-          <span
-            aria-hidden="true"
-            className="timeline-bead-active pointer-events-none absolute top-7 -left-[23px] z-10 size-3 rounded-full border-2 border-accent-vivid bg-accent-vivid sm:-left-[31px]"
-          />
-          <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
-            03 // Trade-offs
+        <section className="bento-card rounded-3xl p-6 sm:p-8">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+            Trade-offs
           </span>
           <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
             Key Engineering Decisions
@@ -221,7 +208,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {project.caseStudy.decisions.map((decision) => (
               <div
                 key={decision.title}
-                className="rounded-2xl border border-subtle bg-card-elevated/60 p-4"
+                className="rounded-2xl border border-subtle bg-card-elevated/40 p-4"
               >
                 <h3 className="text-sm font-semibold text-fg">
                   {decision.title}
@@ -234,13 +221,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         </section>
 
-        <section className="bento-card relative rounded-3xl p-6 sm:p-8">
-          <span
-            aria-hidden="true"
-            className="timeline-bead-active pointer-events-none absolute top-7 -left-[23px] z-10 size-3 rounded-full border-2 border-accent-vivid bg-accent-vivid sm:-left-[31px]"
-          />
-          <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
-            04 // Impact
+        <section className="bento-card rounded-3xl p-6 sm:p-8">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+            Impact
           </span>
           <h2 className="mt-1 text-lg font-semibold tracking-tight text-fg">
             Outcome
